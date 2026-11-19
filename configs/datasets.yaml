@@ -1,0 +1,128 @@
+# Datasets and candidate lists ("beds") of the short paper's runs: where they come from, how the pools / qrels /
+# candidates are built, and how passages are cut for each model family.
+#
+# Set files (the interface the runners read, pipeline/run.py --sets-dir, default data/sets):
+#   data/sets/<prefix>_<set>.json   P1 format {qids, queries{q: text}, cands{q: [docid]}, rel{q: {docid: grade>0}},
+#                                   judged{q: {docid: grade incl. 0}}, [src], docs{docid: text cut for that prefix}}
+#   data/rzpools/<name>.json        RankZephyr pools: the same format, untruncated text (rank_llm cuts by words)
+# Built by pipeline/sets.py (steps: neardupes, pools, passages, raw, sets, rzpools, union) from the raw inputs below.
+# The pools and labels (no passage text) are shipped in the per-query archive:
+#   experiments/E9_dl21_23_dense/data/pools.json   DL19-23 judged pools + BM25 top-100 (qids, queries, cands, rel, judged)
+#   experiments/E22_trec_covid/data/pools.json     TREC-COVID covj + covb
+#   experiments/E11_german/data/sets/mir.json      MIRACL-de dev judged pools (with Qwen3-truncated text)
+# Passage texts (MS MARCO, CORD-19, BEIR, MIRACL) are not redistributed; pipeline/sets.py fetches or reads them.
+#
+# Paths are relative to the repository root; `script` entries name the step that built the stored files (the
+# experiments' scripts are kept as run under experiments/<ID>/scripts/).
+
+raw:   # raw inputs of the DL sets (default location data/raw/, override with pipeline/sets.py --raw)
+  msmarco_v1_collection: {url: "https://msmarco.z22.web.core.windows.net/msmarcoranking/collection.tar.gz",
+                          note: "8,841,823 passages; only the DL19/20 judged + BM25 top-100 passages are kept (P1 fetch_msmarco_judged.py)"}
+  msmarco_v2_passage:   {file: msmarco_v2_passage.tar, url: "https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_passage.tar",
+                          note: "21.8 GB, streamed; only the 57,518 passages of DL21-23 candidates are kept (E9 prep_data.py passages / passages_par.py)"}
+  neardupes:            {file: msmarco-v2-passage-neardupes.txt.gz, url: "https://ir.nist.gov/msmarco-v2-passage-neardupes.txt.gz",
+                          note: "NIST near-duplicate classes (class id = the assessed representative); E9 neardupes.py -> data/neardupe_class.json"}
+  dl19_20_qrels:        {note: "TREC DL 2019/2020 passage qrels (2019qrels-pass.txt, 2020qrels-pass.txt, trec.nist.gov); used by P1 prep_data.py"}
+  dl19_20_bm25:         {note: "BM25 top-100 for DL19/DL20 as distributed by rank_llm 0.25.7 (HF dataset castorini/rank_llm_data, retrieve_results/BM25, Pyserini); E6 stored them as scratch pools dl19_bm25_c100.json / dl20_bm25_c100.json (not kept); the code that wrote those pool files is not in the repository"}
+  dl21_qrels:           {file: 2021.qrels.pass.final.txt, url: "https://trec.nist.gov/data/deep/2021.qrels.pass.final.txt"}
+  dl22_qrels:           {file: 2022.qrels.pass.withDupes.txt, url: "https://trec.nist.gov/data/deep/2022.qrels.pass.withDupes.txt"}
+  dl23_qrels:           {file: 2023.qrels.pass.withDupes.txt, url: "https://trec.nist.gov/data/deep/2023.qrels.pass.withDupes.txt"}
+  dl21_23_queries:      {files: [2021_queries.tsv, 2022_queries.tsv, 2023_queries.tsv], url: "https://msmarco.z22.web.core.windows.net/msmarcoranking/"}
+  dl21_23_bm25_runs:    {files: [2021_passage_top100.txt.gz, 2022_passage_top100.txt.gz, 2023_passage_top100.txt.gz],
+                          url: "https://msmarco.z22.web.core.windows.net/msmarcoranking/", note: "official TREC baseline runs (Anserini BM25)"}
+  beir:                 {url: "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{name}.zip",
+                          names: [scifact, nfcorpus, arguana, fiqa, scidocs, trec-covid],
+                          note: "downloaded by experiments/E2_llamacpp_reranker_adversarial/harness/dl.py; trec-covid.zip sha256 120f42a7...6656aa0 (E22)"}
+  miracl_de:            {hf: ["miracl/miracl (v1.0-de dev topics, qrels)", "miracl/miracl-corpus (v1.0-de)"], note: "E11 prep_sets.py mir"}
+
+beds:
+  dl-judged:
+    sets: [dl19j, dl20j, dl21j, dl22j, dl23j]
+    paper: "judged pools, every assessed passage per query; DL22 subsampled to <= 200, DL22/23 near-duplicate representatives"
+    scope: "DL19-23 human = DL19-22 + the DL23 human queries (qid 2xxxxxx; 31 synthetic qid 3xxxxxx dropped): 277 queries"
+    queries: {dl19j: 43, dl20j: 54, dl21j: 53, dl22j: 76, dl23j: "82 (51 human)"}
+    candidates: {dl19j: 9260, dl20j: 11386, dl21j: 10828, dl22j: 15120, dl23j: 18878}
+    build:
+      dl19j/dl20j: "verbatim from P1 (prep_data.py: every judged passage of the query, cands sorted by pid; qids = the rank_llm BM25 pool's queries that have qrels; rel = grade > 0)"
+      dl21j: "every passage in 2021.qrels.pass.final.txt (no near-duplicate propagation in 2021, no subsampling)"
+      dl22j: "2022 withDupes qrels reduced to near-duplicate class representatives (the passages NIST assessed), then stratified subsample to <= 200 per query (proportional allocation by grade, largest remainder, >= 1 per grade present, random.Random(seed 'E9-dl22-<qid>').sample of each grade's sorted pids)"
+      dl23j: "2023 withDupes qrels reduced to representatives (22,327 -> 18,878), no subsampling"
+      labels: "rel/judged restricted to the candidates (pool nDCG; every candidate labelled)"
+    script: "experiments/E9_dl21_23_dense/scripts/neardupes.py, prep_data.py pools  ==  pipeline/sets.py neardupes, pools"
+    shipped: experiments/E9_dl21_23_dense/data/pools.json
+  dl-bm25:
+    sets: [dl19b, dl20b, dl21b, dl22b, dl23b]
+    paper: "BM25 top-100 lists; 273 human queries with at least one relevant passage in the list (the per-query rows drop queries without one)"
+    queries: {dl19b: 43, dl20b: 54, dl21b: 53, dl22b: "76 (75 with a relevant passage)", dl23b: "82 (51 human, 48 with a relevant passage)"}
+    build:
+      dl19b/dl20b: "P1: rank_llm's Pyserini BM25 top-100 (cands[:100] in run order), queries with qrels; rel = all positively judged passages (trec_eval nDCG)"
+      dl21b-dl23b: "official TREC top-100 baseline runs, ordered by rank, judged queries only; rel/judged from the full qrels (withDupes for 2022/2023, as the track evaluates)"
+    script: "experiments/E9_dl21_23_dense/scripts/prep_data.py pools  ==  pipeline/sets.py pools"
+    shipped: experiments/E9_dl21_23_dense/data/pools.json
+  rankzephyr-pools:
+    sets: {dl19_bm25_c100: dl19b, dl20_bm25_c100: dl20b, dl21b: dl21b, dl22b: dl22b, dl23b: dl23b}
+    build: "the BM25 sets with untruncated text (raw_all.json); DL19/20 rebuilt by E47 prep47rz.py pools (E6's scratch pools were gone; docs sorted, src 'E47 rebuild of ...'), DL21-23 = E9 data/rzpools (raw_all dl2xb verbatim, docs in first-appearance order). rz evaluates only queries with a relevant passage in the top 100"
+    script: "experiments/E47_imatrix_main_table/scripts/prep47rz.py pools (dl19/20); E9 rzpools (dl21-23)  ==  pipeline/sets.py rzpools"
+    files: {dl19_bm25_c100: experiments/E47_imatrix_main_table/data/rzpools/dl19_bm25_c100.json, dl20_bm25_c100: experiments/E47_imatrix_main_table/data/rzpools/dl20_bm25_c100.json,
+            dl21b: experiments/E9_dl21_23_dense/data/rzpools/dl21b.json, dl22b: experiments/E9_dl21_23_dense/data/rzpools/dl22b.json, dl23b: experiments/E9_dl21_23_dense/data/rzpools/dl23b.json}
+  trec-covid:
+    sets: [covj, covb]
+    queries: 50
+    source: "BEIR trec-covid.zip: 171,332 CORD-19 documents (title + ' ' + abstract), 66,336 judgments (grades 0/1/2; two -1 dropped); query = BEIR 'text' field"
+    build:
+      covj: "every judged document, stratified to <= 200 per query with E9's rule (seed 'E22-covid-<qid>'); labels restricted to the candidates"
+      covb: "BM25 top-100 over the full corpus (bm25s Lucene variant, k1 1.2, b 0.75, English stopwords, Snowball stemmer, title + abstract); rel = all positive judgments"
+    script: "experiments/E22_trec_covid/scripts/prep22.py pools|sets (by reference; pipeline/sets.py external trec-covid prints the commands)"
+    prefixes: [qwen3, gemma, jina, mistral, lb-0.5b, harrier-270m]
+    embedders: "E49 prep49beir.py cov: union of covj and covb, each model's DL token path with its MS MARCO instruction"
+    shipped: experiments/E22_trec_covid/data/pools.json
+  beir-full:
+    sets: [scifact, nfcorpus, arguana]
+    queries: {scifact: 300, nfcorpus: 323, arguana: 1406, total: 2029}
+    build: "whole corpus (title + ' ' + text), test queries with a positive qrel; exhaustive cosine ranking; nDCG@10 over the corpus"
+    instructions:   # E10 ll_emb.py INSTR (used by E41, E49 prep49beir.py, E66 prep66.py for every instruction-tuned embedder)
+      scifact: "Given a scientific claim, retrieve documents that support or refute the claim"
+      nfcorpus: "Given a question, retrieve relevant documents that best answer the question"
+      arguana: "Given a claim, find documents that refute the claim"
+    symmetric: {arguana: "documents get the query form with its instruction (E10/E41/E49/E66)"}
+    truncation: "each model's DL token path (512 tokens of text); e5-mistral cut to <s> + 512 + </s> on BEIR only (its DL path is uncut); jina-v5-nano token ids with a list cut + EOS (prepjina49.py)"
+    script: "Qwen3-Embedding: E10 ll_emb.py (SciFact/NFCorpus, -c 8192) and the ladder queues; KaLM/GME/granite/jina: E49 prep49beir.py / prepjina49.py; harrier/e5: E66 prep66.py; EmbeddingGemma: E42 tokbeir42.py (by reference)"
+  beir-top30:
+    sets: [scifact30, nfcorpus30, fiqa30, scidocs30, arguana30, trec-covid30]
+    build: "first 30 of the cached jina-v5-nano c100 pools (E2 harness exp.py pools: jina-v5-nano F16 over a sampled corpus pool), answerable queries only (>= 1 relevant in the top 30); judged from the BEIR test qrels (negative grades -> 0)"
+    pools: {scifact: scifact_q300_c100, nfcorpus: nfcorpus_q323_c100, fiqa: fiqa_q500_c100, scidocs: scidocs_q500_c100, arguana: arguana_q500_c100, trec-covid: trec-covid_q50_c100}
+    script: "experiments/P1_c1_pilot/scripts/prep_data.py (by reference) -> P1 data/<fam>_<ds>30.json (fams qwen3, gemma); read by E8/E18 rerankers"
+    note: "shallowly judged (10-25% of a top-10 list judged); used for the reranker BEIR check (Section 3) and the BEIR transfer set of the label-free check"
+  miracl-de:
+    sets: [mir]
+    queries: 305
+    build: "MIRACL v1.0-de dev topics and qrels; each query's judged pool (~10.3 passages, all labelled 0/1); passages from miracl-corpus v1.0-de, cut to 512 Qwen3 tokens; queries with >= 1 relevant passage"
+    script: "experiments/E11_german/scripts/prep_sets.py mir (by reference) -> data/sets/mir.json + mir_rawdocs.json; E26 prep26.py cuts mir_rawdocs for granite"
+  msmarco-full:
+    corpus: "MS MARCO v1 passage collection, all 8,841,823 passages (collection.tar.gz, MD5 verified)"
+    queries: "97 TREC DL19/20 queries (judged pools' qrels, unjudged passages counted as non-relevant; E17 also grades holes)"
+    build: "token ids tok(text)[:512] + <|endoftext|>, queries with the official instruction prefix; exhaustive search"
+    script: "experiments/E17_scale_msmarco/scripts/embed_shard.py (by reference; side/full_corpus.py)"
+  calibration-text:
+    note: "imatrix and adapter calibration texts (MS MARCO train passages and queries in each model's prompt format, 361 chunks; target-corpus / Wikitext alternatives) are built by pipeline/build.py (see configs/models.yaml build sections)"
+
+# Per-prefix passage cut: docs longer than 512 tokens of the tokenizer are replaced by tok.decode(ids[:512])
+# (add_special_tokens=False). `method` fixes the file layout so the rebuilt files equal the stored ones:
+#   e9   from pools.json + passage texts; docs sorted by id; keeps the set's `src` (E9 prep_data.py sets)
+#   e12  from raw_all.json; docs in raw_all order (first appearance over the candidate lists); no src (E12 prep_sets.py)
+#   e30  from raw_all.json; docs sorted by id; no src (E30 prep30.py build, also E42 prep42.py)
+#   e26  from raw_all.json; docs in Python set order (hash-seed dependent: equal as parsed JSON only) (E26 prep26.py)
+prefixes:
+  qwen3:        {tokenizer: Qwen/Qwen3-Reranker-0.6B, method: e9, sets: all-dl, used_by: ["Qwen3-Reranker-0.6B", "Qwen3-Reranker-4B", "Qwen3-Embedding-0.6B/4B/8B (host ids[:512] + EOT on this text)", "jina-v5-text-nano (text; server-side cut to 512 via /tokenize, /detokenize)"], stored: experiments/E9_dl21_23_dense/data/sets}
+  gemma:        {tokenizer: BAAI/bge-reranker-v2-gemma, method: e9, sets: all-dl, used_by: [vLLM transfer arms], stored: experiments/E9_dl21_23_dense/data/sets}
+  jina:         {tokenizer: jinaai/jina-reranker-v3, method: e9, sets: all-dl, used_by: [vLLM transfer arms], stored: experiments/E9_dl21_23_dense/data/sets}
+  mistral:      {tokenizer: intfloat/e5-mistral-7b-instruct, method: e9, sets: all-dl, used_by: ["e5-mistral-7b-instruct (no further cut on DL)"], stored: experiments/E9_dl21_23_dense/data/sets}
+  lb-0.5b:      {tokenizer: lightblue/lb-reranker-0.5B-v1.0, method: {judged: e12, bm25: e30}, used_by: [lb-reranker-0.5B], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  mxbai-base:   {tokenizer: mixedbread-ai/mxbai-rerank-base-v2, method: {judged: e12, bm25: e30}, used_by: [mxbai-rerank-base-v2], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  mxbai-large:  {tokenizer: mixedbread-ai/mxbai-rerank-large-v2, method: {judged: e12, bm25: e30}, used_by: [mxbai-rerank-large-v2], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  kalm-mini:    {tokenizer: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5, method: {judged: e12, bm25: e30}, used_by: [KaLM-mini], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  gme-2b:       {tokenizer: Alibaba-NLP/gme-Qwen2-VL-2B-Instruct, method: {judged: e12, bm25: e30}, used_by: [GME-Qwen2-VL-2B], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  harrier-270m: {tokenizer: microsoft/harrier-oss-v1-270m, method: {judged: e12, bm25: e30}, used_by: [harrier-270m], stored: {judged: experiments/E12_fp8_kv_architecture/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  g311:         {tokenizer: ibm-granite/granite-embedding-311m-multilingual-r2, method: {judged: e26, bm25: e30}, used_by: [granite-embedding-311m], stored: {judged: experiments/E26_granite_encoders/data/sets, bm25: experiments/E30_bm25_weight_ladder/data/sets}}
+  eg1:          {tokenizer: google/embeddinggemma-300m, method: e30, sets: all-dl, union: true, used_by: ["EmbeddingGemma-300m (ids from E42 tok42.py: ST prompts 'task: search result | query: ' / 'title: none | text: ', <bos> ... <eos>, no further cut)"], stored: experiments/E42_embeddinggemma_qat/data/sets, note: "gated repo; E42 used a local snapshot folder (models/hf/embeddinggemma-300m)"}
+# Exceptions: e5-mistral's BM25 lists use the E9 mistral sets (E30 copied them); RankZephyr reads data/rzpools (no token cut).

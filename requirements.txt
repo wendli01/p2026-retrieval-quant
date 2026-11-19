@@ -1,0 +1,17 @@
+# Host environment (Python 3.12), versions as used for the results.
+# Table, figures, statistics and quoted numbers (artifacts/, pipeline/cells.py, pipeline/check.py) need only the
+# first block. GPU arms run in containers: llama.cpp (docker/llama.cpp/README.md) and vLLM (requirements-vllm.txt).
+numpy==2.4.3
+matplotlib==3.11.2
+PyYAML==6.0.3
+# experiment pipeline on the host: data preparation and passage truncation (pipeline/sets.py, pipeline/run.py),
+# clients (src/clients/), adapters (pipeline/adapter.py, src/lowrank.py), conversion helpers (pipeline/convert/)
+torch==2.10.0
+transformers==5.3.0
+tokenizers==0.22.2
+jinja2==3.1.6
+sentencepiece==0.2.0
+protobuf==6.33.5
+safetensors==0.7.0
+gguf==0.19.0
+ftfy==6.3.1

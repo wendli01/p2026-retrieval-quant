@@ -1,0 +1,2704 @@
+{
+"source": "experiments/E55_cpu_checks/data/c55_cells_pad.pkl [1], entries with dom == 'dl' (E55 ana55c_pad.py)",
+"fields": "base/arm: [kind, ...] as E55 stored them; kind 'j' = ['j', {bed: score directory of per-set JSON files}]",
+"cells": [
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "Qwen3-Reranker-0.6B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/v06/fi_bf16_a",
+"B": "experiments/E9_dl21_23_dense/results/raw/v06/fi_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/v06/fi_w8a8",
+"B": "experiments/E9_dl21_23_dense/results/raw/v06/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "Qwen3-Reranker-4B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/v4b/fi_bf16_a",
+"B": "experiments/E9_dl21_23_dense/results/raw/v4b/fi_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/v4b/fi_w8a8",
+"B": "experiments/E9_dl21_23_dense/results/raw/v4b/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "mxbai-rerank-base-v2 (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/mxb/e_fa_bf16",
+"B": "experiments/E18_table_gapfill/results/raw/mxb/e_fa_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/mxb/e_fa_w8a8",
+"B": "experiments/E18_table_gapfill/results/raw/mxb/e_fa_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "mxbai-rerank-large-v2 (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E14_fp8_compiled_equivalence/results/raw/mxl/e_bf16",
+"B": "experiments/E14_fp8_compiled_equivalence/results/raw/mxl/e_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E14_fp8_compiled_equivalence/results/raw/mxl/e_w8a8",
+"B": "experiments/E14_fp8_compiled_equivalence/results/raw/mxl/e_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "bge-reranker-v2-gemma (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/gem/fi_bf16_a",
+"B": "experiments/E9_dl21_23_dense/results/raw/gem/fi_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gem/fi_w8a8",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/gem/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "e5-mistral-7b-instruct (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/e5mistral/fi_bf16_a",
+"B": "experiments/E9_dl21_23_dense/results/raw/e5mistral/fi_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/e5mistral/fi_w8a8",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/e5mistral/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "Qwen3-Embedding-4B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E15_dense_kv_gapfill/results/raw/q4e/e_bf16_a",
+"B": "experiments/E15_dense_kv_gapfill/results/raw/q4e/e_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/q4e/e_w8a8",
+"B": "experiments/E21_precision_ladder/results/raw/q4e/e_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "Qwen3-Embedding-8B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E14_fp8_compiled_equivalence/results/raw/q8b/e_bf16",
+"B": "experiments/E14_fp8_compiled_equivalence/results/raw/q8b/e_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E14_fp8_compiled_equivalence/results/raw/q8b/e_w8a8",
+"B": "experiments/E14_fp8_compiled_equivalence/results/raw/q8b/e_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "Qwen3-Embedding-0.6B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E9_dl21_23_dense/results/raw/qwen3emb/fi_bf16_a"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/qwen3emb/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "lb-reranker-0.5B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E12_fp8_kv_architecture/results/raw/lb-0.5b/fi_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/lb-0.5b/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "harrier-270m (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E12_fp8_kv_architecture/results/raw/harrier-270m/fi_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/harrier-270m/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "KaLM-mini (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E12_fp8_kv_architecture/results/raw/kalm-mini/fi_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm-mini/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "GME-Qwen2-VL-2B (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E12_fp8_kv_architecture/results/raw/gme-2b/fi_bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gme-2b/fi_w8a8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "granite-embedding-311m (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311/fp8"
+}
+]
+},
+{
+"set": "FP8 W8A8 (vLLM)",
+"model": "granite-embedding-97m (vLLM)",
+"cfg": "FP8 W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97/fp8"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-0.6B (vLLM)",
+"cfg": "W4A16 RTN",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/rtn",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/rtn"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-0.6B (vLLM)",
+"cfg": "W4A16 GPTQ (MS MARCO calib.)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/gptq_ms",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/gptq_ms"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-0.6B (vLLM)",
+"cfg": "W4A16 GPTQ (BEIR calib.)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/gptq_beir",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/gptq_beir"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-0.6B (vLLM)",
+"cfg": "W4A16 AWQ",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q06/awq_ms",
+"B": "experiments/E27_calibrated_quant/results/raw/q06/awq_ms"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-4B (vLLM)",
+"cfg": "W4A16 RTN",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/rtn",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/rtn"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-4B (vLLM)",
+"cfg": "W4A16 GPTQ (MS MARCO calib.)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/gptq_ms",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/gptq_ms"
+}
+]
+},
+{
+"set": "W4A16 RTN/GPTQ/AWQ (vLLM)",
+"model": "Qwen3-Reranker-4B (vLLM)",
+"cfg": "W4A16 AWQ",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/bf16",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/bf16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E27_calibrated_quant/results/raw/q4b/awq_ms",
+"B": "experiments/E27_calibrated_quant/results/raw/q4b/awq_ms"
+}
+]
+},
+{
+"set": "ONNX Runtime int8 (E57)",
+"model": "granite-embedding-311m (ONNX)",
+"cfg": "int8 dynamic W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/fp32",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/fp32"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/int8_dyn",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/int8_dyn"
+}
+]
+},
+{
+"set": "ONNX Runtime int8 (E57)",
+"model": "granite-embedding-311m (ONNX)",
+"cfg": "int8 weight-only",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/fp32",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/fp32"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/int8_wo",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/int8_wo"
+}
+]
+},
+{
+"set": "ONNX Runtime int8 (E57)",
+"model": "granite-embedding-311m (ONNX)",
+"cfg": "int8 dynamic W8A8, MatMul only",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/fp32",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/fp32"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/g311_onnx/int8_dyn_mm",
+"B": "experiments/E57_other_formats/results/raw/g311_onnx/int8_dyn_mm"
+}
+]
+},
+{
+"set": "ONNX Runtime int8 (E57)",
+"model": "Qwen3-Embedding-0.6B (ONNX)",
+"cfg": "int8 dynamic W8A8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/q06_onnx/fp32",
+"B": "experiments/E57_other_formats/results/raw/q06_onnx/fp32"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/q06_onnx/int8_dyn",
+"B": "experiments/E57_other_formats/results/raw/q06_onnx/int8_dyn"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "IQ4_XS",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/iq4_xs",
+"B": "experiments/E18_table_gapfill/results/raw/l06/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q2_K",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/q2_k",
+"B": "experiments/E18_table_gapfill/results/raw/l06/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_0",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/q4_0",
+"B": "experiments/E18_table_gapfill/results/raw/l06/q4_0"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_S",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E31_q4_recipes/results/raw/l06/q4_k_s",
+"B": "experiments/E31_q4_recipes/results/raw/l06/q4_k_s"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "IQ4_XS+imatrix (MS MARCO)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E31_q4_recipes/results/raw/l06/iq4_xs_imat_ms",
+"B": "experiments/E31_q4_recipes/results/raw/l06/iq4_xs_imat_ms"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_M+imatrix (community i1)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E31_q4_recipes/results/raw/l06/q4_k_m_i1_mrd",
+"B": "experiments/E31_q4_recipes/results/raw/l06/q4_k_m_i1_mrd"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+ranking imatrix (act)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E60_ranking_imatrix/results/raw/l06/q3_act500",
+"B": "experiments/E60_ranking_imatrix/results/raw/l06/q3_act500"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+ranking imatrix (Fisher)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E60_ranking_imatrix/results/raw/l06/q3_fisher500",
+"B": "experiments/E60_ranking_imatrix/results/raw/l06/q3_fisher500"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+ranking imatrix (tokdiag)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E60_ranking_imatrix/results/raw/l06/q3_tokdiag500",
+"B": "experiments/E60_ranking_imatrix/results/raw/l06/q3_tokdiag500"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_M+ranking imatrix (Fisher)",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E60_ranking_imatrix/results/raw/l06/q4_fisher500"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-4B",
+"cfg": "IQ4_XS",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/iq4_xs",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q2_K",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/q2_k",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q4_0",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E31_q4_recipes/results/raw/l4b/q4_0",
+"B": "experiments/E31_q4_recipes/results/raw/l4b/q4_0"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q4_K_S",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E31_q4_recipes/results/raw/l4b/q4_k_s",
+"B": "experiments/E31_q4_recipes/results/raw/l4b/q4_k_s"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "jina-embeddings-v5-text-nano",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/iq4_xs",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "granite-embedding-311m",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "jina-embeddings-v5-text-nano",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/q2_k",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "granite-embedding-311m",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_iq4_xs"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_q2_k"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_iq4_xs"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_q2_k"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "IQ4_XS+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_iq4_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q2_K+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q2_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M+imatrix (wiki)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q4_iwk"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q3_K_M+imatrix (wiki)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q3_iwk"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q2_K+imatrix (wiki)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q2_iwk"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q3 mix+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q3mix_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M+imatrix (E44 file)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q4_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q3_K_M+imatrix (E44 file)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q06/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q06/q06_q3_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "IQ4_XS+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q4b/q4b_iq4_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "Q2_K+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q4b/q4b_q2_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "Q3_K_M+imatrix (wiki)",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q4b/q4b_q3_iwk"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "Qwen3-Embedding-4B",
+"cfg": "Q3 mix+imatrix",
+"prob": false,
+"base": [
+"v",
+"experiments/E16_mixed_precision_embeddings/data/emb/q4b/ll_f16"
+],
+"arm": [
+"v",
+"experiments/E44_imatrix_rotation/data/emb/q4b/q4b_q3mix_ims"
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (arg)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_iarg",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_iarg"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (c16)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_ic16",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_ic16"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (cov)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_icov",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_icov"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (msp)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_imsp",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_imsp"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (msq)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_imsq",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_imsq"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (nfc)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_infc",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_infc"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (sci)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_isci",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_isci"
+}
+]
+},
+{
+"set": "llama.cpp: other recipes",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix (wiki)",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_iwiki",
+"B": "experiments/E48_imatrix_calibration_scale/results/raw/kalm_ll/q3_iwiki"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "lb-reranker-0.5B",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/lb_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/lb_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E52_q5q6_levels/results/raw/lb_ll/q5_k_m",
+"B": "experiments/E52_q5q6_levels/results/raw/lb_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "mxbai-rerank-base-v2",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxb_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxb_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E52_q5q6_levels/results/raw/mxb_ll/q5_k_m",
+"B": "experiments/E52_q5q6_levels/results/raw/mxb_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "mxbai-rerank-large-v2",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxl_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxl_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E52_q5q6_levels/results/raw/mxl_ll/q5_k_m",
+"B": "experiments/E52_q5q6_levels/results/raw/mxl_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "harrier-270m",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/harrier_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/harrier_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E67_harrier_padding/results/raw/harrier_ll/pdef_q5_k_m",
+"B": "experiments/E67_harrier_padding/results/raw/harrier_ll/pdef_q5_k_m_B"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "KaLM-mini",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E52_q5q6_levels/results/raw/kalm_ll/q5_k_m",
+"B": "experiments/E52_q5q6_levels/results/raw/kalm_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "GME-Qwen2-VL-2B",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gme_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/gme_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E52_q5q6_levels/results/raw/gme_ll/q5_k_m",
+"B": "experiments/E52_q5q6_levels/results/raw/gme_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M+imatrix",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E45_lowrank_pool/results/raw/l06/q5ims",
+"B": "experiments/E45_lowrank_pool/results/raw/l06/q5ims"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q6_K+imatrix",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E45_lowrank_pool/results/raw/l06/q6ims",
+"B": "experiments/E45_lowrank_pool/results/raw/l06/q6ims"
+}
+]
+},
+{
+"set": "llama.cpp: paper cells not in training",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q5_K_M+imatrix",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E45_lowrank_pool/results/raw/l4b/q5ims"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-base",
+"cfg": "Q8_0",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/q8_0",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/q8_0"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-base",
+"cfg": "Q4_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/q4_k_m",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/q4_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-base",
+"cfg": "Q3_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_b_ll/q3_k_m",
+"B": "experiments/E36_size_pairs/results/raw/bge_b_ll/q3_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-large",
+"cfg": "Q8_0",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/q8_0",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/q8_0"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-large",
+"cfg": "Q4_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/q4_k_m",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/q4_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "bge-reranker-large",
+"cfg": "Q3_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/bge_l_ll/q3_k_m",
+"B": "experiments/E36_size_pairs/results/raw/bge_l_ll/q3_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q8_0",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/q8_0",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/q8_0"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q6_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/q6_k",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/q6_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q4_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/q4_k_m",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/q4_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/iq4_xs",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q3_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/q3_k_m",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/q3_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/q2_k",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "Q8_0",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/q8_0",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/q8_0"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "Q6_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/q6_k",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/q6_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "Q4_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/q4_k_m",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/q4_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/iq4_xs",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "Q3_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/q3_k_m",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/q3_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "jina-embeddings-v5-text-small",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/jina_s_ll/q2_k",
+"B": "experiments/E36_size_pairs/results/raw/jina_s_ll/q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "IQ2_M+imatrix",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_iq2_m",
+"B": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_iq2_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "IQ2_S+imatrix",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_iq2_s",
+"B": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_iq2_s"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "harrier-oss-v1-0.6b",
+"cfg": "Q2_K+imatrix",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16",
+"B": "experiments/E36_size_pairs/results/raw/harrier06_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_q2_k",
+"B": "experiments/E57_other_formats/results/raw/harrier06_ll/ims_q2_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q8_0",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q8_0"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q6_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q6_k"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q5_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q5_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q4_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q4_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "IQ4_XS",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/iq4_xs"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q3_K_M",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q3_k_m"
+}
+]
+},
+{
+"set": "llama.cpp: new models",
+"model": "granite-embedding-97m",
+"cfg": "Q2_K",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g97_ll/q2_k"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-base-v2",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxb_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxb_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxb_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/mxb_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-base-v2",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxb_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxb_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxb_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/mxb_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-base-v2",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxb_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxb_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxb_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/mxb_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-large-v2",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxl_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxl_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxl_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/mxl_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-large-v2",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxl_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxl_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxl_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/mxl_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "mxbai-rerank-large-v2",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/mxl_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/mxl_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/mxl_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/mxl_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "GME-Qwen2-VL-2B",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gme_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/gme_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/gme_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/gme_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "GME-Qwen2-VL-2B",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gme_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/gme_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/gme_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/gme_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "GME-Qwen2-VL-2B",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/gme_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/gme_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/gme_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/gme_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/kalm_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/kalm_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/kalm_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/kalm_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "KaLM-mini",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E21_precision_ladder/results/raw/kalm_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/kalm_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/kalm_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/kalm_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "granite-embedding-311m",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/g311_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/g311_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/g311_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "granite-embedding-311m",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/g311_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/g311_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/g311_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "granite-embedding-311m",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E26_granite_encoders/results/raw/g311_ll/f16",
+"B": "experiments/E30_bm25_weight_ladder/results/raw/g311_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/g311_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/g311_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "jina-embeddings-v5-text-nano",
+"cfg": "Q3_K_M+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/jina_ll/cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/jina_ll/cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "jina-embeddings-v5-text-nano",
+"cfg": "Q3_K_M+cov_r8",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/jina_ll/cov_r8",
+"B": "experiments/E49_cov_main_table/results/raw/jina_ll/cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "jina-embeddings-v5-text-nano",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": false,
+"base": [
+"j",
+{
+"J": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16",
+"B": "experiments/E33_jina_v5_dl/results/raw/jina_ll/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E49_cov_main_table/results/raw/jina_ll/ims_cov_r32",
+"B": "experiments/E49_cov_main_table/results/raw/jina_ll/ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q3_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q3_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+cov_r8",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q3_cov_r8",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q3_cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q3_K_M+imatrix+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q3ims_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q3ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_M+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q4_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q4_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_M+cov_r8",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q4_cov_r8",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q4_cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q4_K_M+imatrix+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l06/q4ims_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l06/q4ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q4_K_M+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l4b/q4_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l4b/q4_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q4_K_M+cov_r8",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l4b/q4_cov_r8",
+"B": "experiments/E51_fix_gaps/results/raw/l4b/q4_cov_r8"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-4B",
+"cfg": "Q4_K_M+imatrix+cov_r32",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l4b/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l4b/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E51_fix_gaps/results/raw/l4b/q4ims_cov_r32",
+"B": "experiments/E51_fix_gaps/results/raw/l4b/q4ims_cov_r32"
+}
+]
+},
+{
+"set": "repairs: low-rank adapters",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M+imatrix+cov_r8",
+"prob": true,
+"base": [
+"j",
+{
+"J": "experiments/E18_table_gapfill/results/raw/l06/f16",
+"B": "experiments/E18_table_gapfill/results/raw/l06/f16"
+}
+],
+"arm": [
+"j",
+{
+"J": "experiments/E45_lowrank_pool/results/raw/l06/q5ims_cov_r8",
+"B": "experiments/E45_lowrank_pool/results/raw/l06/q5ims_cov_r8"
+}
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M draw rtn",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__rtn__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__rtn__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M draw nt08s1",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s1__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s1__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M draw nt08s2",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s2__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s2__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M draw nt08s3",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s3__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s3__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q4_K_M draw nt08s4",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s4__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q4_K_M__nt08s4__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Embedding-0.6B",
+"cfg": "Q5_K_M draw nt08s1",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/q06_Q5_K_M__nt08s1__J.json",
+"experiments/E65_quant_lottery/results/raw65/q06_Q5_K_M__nt08s1__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "KaLM-mini",
+"cfg": "Q6_K draw nt08s1",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s1__J.json",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s1__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "KaLM-mini",
+"cfg": "Q6_K draw nt08s2",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s2__J.json",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s2__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "KaLM-mini",
+"cfg": "Q6_K draw nt08s3",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s3__J.json",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s3__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "KaLM-mini",
+"cfg": "Q6_K draw nt08s4",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s4__J.json",
+"experiments/E65_quant_lottery/results/raw65/kalm_Q6_K__nt08s4__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M draw nt08s1",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s1__J.json",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s1__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M draw nt08s2",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s2__J.json",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s2__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M draw nt08s3",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s3__J.json",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s3__B.json"
+]
+},
+{
+"set": "E65 lottery draws",
+"model": "Qwen3-Reranker-0.6B (llama.cpp)",
+"cfg": "Q5_K_M draw nt08s4",
+"prob": false,
+"base": null,
+"arm": [
+"e65",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s4__J.json",
+"experiments/E65_quant_lottery/results/raw65/l06_Q5_K_M__nt08s4__B.json"
+]
+}
+]
+}

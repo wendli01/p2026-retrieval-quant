@@ -1,0 +1,762 @@
+# Models of the paper: type, table group, labels, GGUF file sizes.
+# Generated once from the constants of the former paper/fixes.py and the experiments' size records, then maintained by hand.
+#   bytes        GGUF file size per plain level (F16 = the 16-bit file all savings are measured against): files on disk or the
+#                experiments' size records (E10/E39/E44-E52/E67/E70 sizes*.json, gguf*.txt); an imatrix file is the plain file
+#                + 224 bytes of metadata, so 'imatrix file - 224' gave some plain sizes
+#   estimated    plain sizes that were not measured when the DL cells were first tabulated and were estimated from the
+#                Qwen3-Embedding-0.6B size ratios (Q8_0 0.5337, Q6_K 0.4132 of F16); `bytes` holds the measured value where
+#                E52 measured it later (the table's savings use `bytes`; see pipeline/cells.py for which cells carry the estimate)
+#   approx       sizes derived rather than measured (reranker-4B file minus its classification head, or imatrix file - 224)
+#   config_bytes bytes of repaired configurations recorded by the experiment that ran them (GGUF + adapter file)
+#   adapters     low-rank adapter GGUF bytes by rank, added to the level's size where the experiment recorded no total
+
+models:
+  "Qwen3-Reranker-0.6B (llama.cpp)":
+    type: reranker
+    group: "pointwise rerankers"
+    short: "Qwen3-Reranker-0.6B"
+    label: "Qwen3-Rr-0.6B"
+    family: "Qwen3-Reranker"
+    size_label: "0.6B"
+    label_dy: -0.003
+    reranker: true
+    bytes: {F16: 1197633920, Q8_0: 639152960, Q6_K: 494878752, Q5_K_M: 444186368, Q4_K_M: 396475904, Q3_K_M: 346897664}
+    adapters: {r8: 10119456}
+    config_bytes:
+      "Q3_K_M+cov_r32": 387294752
+      "Q3_K_M+cov_r8": 357017120
+      "Q3_K_M+imatrix": 346897888
+      "Q3_K_M+imatrix+cov_r32": 387294976
+      "Q4_K_M+cov_r32": 436872992
+      "Q4_K_M+cov_r8": 406595360
+      "Q4_K_M+imatrix+cov_r32": 436873216
+  "Qwen3-Reranker-4B":
+    type: reranker
+    group: "pointwise rerankers"
+    short: "Qwen3-Reranker-4B"
+    label: "Qwen3-Rr-4B"
+    family: "Qwen3-Reranker"
+    size_label: "4B"
+    label_dy: 0.003
+    reranker: true
+    bytes: {F16: 8049922528, Q8_0: 4279678528, Q6_K: 3305698880, Q5_K_M: 2888950656, Q4_K_M: 2496717056, Q3_K_M: 2075053664}
+    approx: ["Q6_K"]
+    config_bytes:
+      "Q3_K_M+cov_r32": 2207208800
+      "Q3_K_M+cov_r8": 2108118368
+      "Q3_K_M+imatrix": 2075053888
+      "Q3_K_M+imatrix+cov_r32": 2207209024
+      "Q4_K_M+cov_r32": 2628872192
+      "Q4_K_M+cov_r8": 2529781760
+      "Q4_K_M+imatrix+cov_r32": 2628872416
+  "lb-reranker-0.5B":
+    type: reranker
+    group: "pointwise rerankers"
+    short: "lb-reranker-0.5B"
+    label: "lb-reranker"
+    family: "lb-reranker"
+    reranker: true
+    bytes: {F16: 994158144, Q8_0: 531069504, Q6_K: 505737792, Q5_K_M: 420087360, Q4_K_M: 397809216, Q3_K_M: 355467840, Q2_K: 338608704}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 530561821, Q6_K: 410799458}
+    config_bytes:
+      "Q2_K+imatrix": 338608928
+  "mxbai-rerank-base-v2":
+    type: reranker
+    group: "pointwise rerankers"
+    short: "mxbai-rerank-base-v2"
+    label: "mxbai-base"
+    family: "mxbai-rerank-v2"
+    size_label: "base"
+    label_dy: -0.0035
+    reranker: true
+    bytes: {F16: 994155904, Q8_0: 531067264, Q6_K: 505735552, Q5_K_M: 420085120, Q4_K_M: 397806976, Q3_K_M: 355465600, Q2_K: 338606464}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 530560626, Q6_K: 410798532}
+    config_bytes:
+      "Q3_K_M+cov_r32": 390681536
+      "Q3_K_M+cov_r8": 364286912
+      "Q3_K_M+imatrix+cov_r32": 390681760
+  "mxbai-rerank-large-v2":
+    type: reranker
+    group: "pointwise rerankers"
+    short: "mxbai-rerank-large-v2"
+    label: "mxbai-large"
+    family: "mxbai-rerank-v2"
+    size_label: "large"
+    label_dy: -0.0045
+    label_right: true
+    reranker: true
+    bytes: {F16: 3093668352, Q8_0: 1646572032, Q6_K: 1272738816, Q5_K_M: 1125049344, Q4_K_M: 986047456, Q3_K_M: 824177664, Q2_K: 676303872}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 1651027379, Q6_K: 1278345190}
+    config_bytes:
+      "Q3_K_M+cov_r32": 898063648
+      "Q3_K_M+cov_r8": 842669344
+      "Q3_K_M+imatrix+cov_r32": 898063840
+  "RankZephyr-7B":
+    type: listwise
+    group: "listwise reranker (BM25 top-100 lists)"
+    short: "RankZephyr-7B"
+    label: "RankZephyr"
+    family: "RankZephyr"
+    reranker: true
+    bytes: {F16: 14484732352, Q8_0: 7695858112, Q6_K: 5942065600, Q5_K_M: 5131409856, Q4_K_M: 4368439744, Q3_K_M: 3518986688, Q2_K: 2719242688}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    config_bytes:
+      "Q3_K_M+cov_r32": 3686789600
+      "Q3_K_M+imatrix+cov_r32": 3686789760
+  "harrier-270m":
+    type: causal
+    group: "causal embedders"
+    short: "harrier-270m"
+    label: "harrier-270m"
+    family: "harrier"
+    reranker: false
+    bytes: {F16: 552087040, Q8_0: 356743040, Q6_K: 278843264, Q5_K_M: 264977792, Q4_K_M: 251927936, Q3_K_M: 238197632, Q2_K: 224763776}
+    config_bytes:
+      "Q3_K_M+imatrix": 238197888
+      "Q4_K_M+imatrix": 251928192
+  "Qwen3-Embedding-0.6B":
+    type: causal
+    group: "causal embedders"
+    short: "Qwen3-Embedding-0.6B"
+    label: "Qwen3-Emb-0.6B"
+    family: "Qwen3-Embedding"
+    size_label: "0.6B"
+    reranker: false
+    bytes: {F16: 1197629184, Q8_0: 639150144, Q6_K: 494876416, Q5_K_M: 444184320, Q4_K_M: 396474112, Q3_K_M: 346896128}
+    adapters: {r32: 40397088}
+    beir_config_bytes:   # E51 BEIR arms: files recorded by E51 (E44 imatrix files) differ from the DL cell's
+      "Q3_K_M+imatrix": 346896352
+      "Q3_K_M+imatrix+cov_r32": 387293440
+  "Qwen3-Embedding-4B":
+    type: causal
+    group: "causal embedders"
+    short: "Qwen3-Embedding-4B"
+    label: "Qwen3-Emb-4B"
+    family: "Qwen3-Embedding"
+    size_label: "4B"
+    reranker: false
+    bytes: {F16: 8049889824, Q8_0: 4279645824, Q6_K: 3305666176, Q5_K_M: 2888936736, Q4_K_M: 2496703776, Q3_K_M: 2075041056}
+    approx: ["Q8_0", "Q6_K"]
+    adapters: {r32: 132155136}
+    beir_config_bytes:   # E51 BEIR arms: files recorded by E51 (E44 imatrix files) differ from the DL cell's
+      "Q3_K_M+imatrix": 2075041280
+      "Q3_K_M+imatrix+cov_r32": 2207196416
+  "Qwen3-Embedding-8B":
+    type: causal
+    group: "causal embedders"
+    short: "Qwen3-Embedding-8B"
+    label: "Qwen3-Emb-8B"
+    family: "Qwen3-Embedding"
+    size_label: "8B"
+    reranker: false
+    bytes: {F16: 15141156384, Q8_0: 8047105824, Q6_K: 6214476096, Q5_K_M: 5422342464, Q4_K_M: 4676804928, Q3_K_M: 3855835456, Q2_K: 3076612416}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 8080524767, Q6_K: 6256528570}
+    adapters: {r32: 174622464, r8: 43681536}
+    beir_config_bytes:   # E51 BEIR arms: files recorded by E51 (E44 imatrix files) differ from the DL cell's
+      "Q3_K_M+imatrix": 3855835680
+      "Q3_K_M+imatrix+cov_r32": 4030458144
+    config_bytes:
+      "Q3_K_M+cov_r32": 4030457920
+  "e5-mistral-7b-instruct":
+    type: causal
+    group: "causal embedders"
+    short: "e5-mistral-7b-instruct"
+    label: "e5-mistral"
+    family: "e5-mistral"
+    reranker: false
+    bytes: {F16: 14222588000, Q8_0: 7590303651, Q6_K: 5834545248, Q5_K_M: 5041297504, Q4_K_M: 4294711392, Q3_K_M: 3462666336, Q2_K: 2676234336}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 7590303651, Q6_K: 5876963813}
+    config_bytes:
+      "Q2_K+imatrix": 2676234560
+  "KaLM-mini":
+    type: causal
+    group: "causal embedders"
+    short: "KaLM-mini"
+    label: "KaLM-mini"
+    family: "KaLM"
+    reranker: false
+    bytes: {F16: 994154208, Q8_0: 531065568, Q6_K: 505733856, Q5_K_M: 420083424, Q4_K_M: 397805280, Q3_K_M: 355463904, Q2_K: 338604768}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 530559721, Q6_K: 410797831}
+    adapters: {r32: 35215936, r8: 8821312}
+    config_bytes:
+      "Q3_K_M+cov_r32": 390679840
+      "Q3_K_M+cov_r8": 364285216
+      "Q3_K_M+imatrix+cov_r32": 390680064
+  "GME-Qwen2-VL-2B":
+    type: causal
+    group: "causal embedders"
+    short: "GME-2B"
+    label: "GME-2B"
+    family: "GME"
+    reranker: false
+    bytes: {F16: 3093668064, Q8_0: 1646571744, Q6_K: 1272738528, Q5_K_M: 1125049056, Q4_K_M: 986047200, Q3_K_M: 824177376, Q2_K: 676303584}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 1651027225, Q6_K: 1278345071}
+    config_bytes:
+      "Q3_K_M+cov_r32": 898063360
+      "Q3_K_M+cov_r8": 842669056
+      "Q3_K_M+imatrix+cov_r32": 898063584
+  "EmbeddingGemma-300m":
+    type: bidirectional
+    group: "bidirectional embedders"
+    short: "EmbeddingGemma-300m"
+    label: "EmbGemma"
+    family: "EmbeddingGemma"
+    reranker: false
+    bytes: {F16: 621867424, Q8_0: 333590944, Q6_K: 264262048, Q5_K_M: 249977248, Q4_K_M: 238991776, Q3_K_M: 225733024}
+    late: ["Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q6_K: 256963947}
+    adapters: {r32: 16734784}
+    beir_config_bytes:   # E51 BEIR arms: files recorded by E51 (E44 imatrix files) differ from the DL cell's
+      "Q3_K_M+imatrix": 225733216
+    config_bytes:
+      "Q3_K_M+imatrix+cov_r32": 242468000
+  "granite-embedding-311m":
+    type: bidirectional
+    group: "bidirectional embedders"
+    short: "granite-r2-311m"
+    label: "granite-311m"
+    family: "granite-r2"
+    reranker: false
+    bytes: {F16: 638121408, Q8_0: 345968448, Q6_K: 275209600, Q5_K_M: 262178176, Q4_K_M: 252372320, Q3_K_M: 239820160, Q2_K: 226042240}
+    late: ["Q2_K", "Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q8_0: 340552314, Q6_K: 263680311}
+    config_bytes:
+      "Q3_K_M+cov_r32": 253349376
+      "Q3_K_M+cov_r8": 243211776
+      "Q3_K_M+imatrix+cov_r32": 253349536
+  "jina-embeddings-v5-text-nano":
+    type: bidirectional
+    group: "bidirectional embedders"
+    short: "jina-v5-text-nano"
+    label: "jina-nano"
+    family: "jina-v5"
+    reranker: false
+    bytes: {F16: 431396128, Q8_0: 232883488, Q6_K: 181601056, Q5_K_M: 168910624, Q4_K_M: 156966688, Q3_K_M: 143151904}
+    late: ["Q5_K_M"]   # measured only by E52 (not in the size table when the other cells were filled)
+    estimated: {Q6_K: 178258657}
+    config_bytes:
+      "Q3_K_M+cov_r32": 156729472
+      "Q3_K_M+cov_r8": 146555008
+      "Q3_K_M+imatrix+cov_r32": 156729696
+
+families:   # figure colours and legend labels
+  "Qwen3-Embedding": {colour: "#0072B2", label: "Qwen3-Embedding"}
+  "Qwen3-Reranker": {colour: "#882255", label: "Qwen3-Reranker"}
+  "mxbai-rerank-v2": {colour: "#E69F00", label: "mxbai-rerank-v2"}
+  "jina-v5": {colour: "#D55E00", label: "jina-v5-text-nano"}
+  "granite-r2": {colour: "#009E73", label: "granite-r2-311m"}
+  "KaLM": {colour: "#222222", label: "KaLM-mini"}
+  "EmbeddingGemma": {colour: "#9A7D0A", label: "EmbeddingGemma"}
+  "GME": {colour: "#7F7F7F", label: "GME-2B"}
+  "RankZephyr": {colour: "#CC79A7", label: "RankZephyr-7B"}
+  "lb-reranker": {colour: "#56B4E9", label: "lb-reranker-0.5B"}
+  "harrier": {colour: "#AA4499", label: "harrier-270m"}
+  "e5-mistral": {colour: "#332288", label: "e5-mistral-7B"}
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Run side (pipeline/run.py, pipeline/noise.py). Read only by the runners; pipeline/cells.py reads `models` and `families`.
+#   key        short name: results/raw/<key>/<config>/<set>.json
+#   kind       reranker (pointwise) | embedder | listwise
+#   hf         Hugging Face repo and the snapshot revision every GGUF was converted from (local HF cache refs/main)
+#   client     rerank_endpoint | logprob | embed | listwise (src/clients/*.py)
+#   builder    input builder of the client (src/clients/pointwise.py pair_builder, src/clients/embed.py builders)
+#   sets       set-file prefix per bed (data/sets/<prefix>_<set>.json, pipeline/sets.py); passages cut to 512 tokens of
+#              the family's own tokenizer when the set files were built (configs/datasets.yaml)
+#   image      llama.cpp image (src/llamacpp.py IMAGES): b9246 everywhere, b9246-pr27715 for the repaired Qwen3-Embedding
+#              arms (E39 on) and the 8B arms of E45/E51/E52
+#   argv       llama-server flags after `-m`, as stored in the arms' argv records (`argv_from`); {np} etc. are run.py
+#              parameters with the paper's values as defaults
+#   lora_pos   where the adapter flag went: after_m (E49 ll49, E70 rz70) or end (E39-E45, E51)
+#   per_req / bs / threads / scope / vector_dtype: client parameters as run (see the client docstrings)
+#   need_mib   expected peak VRAM of one arm (start rule: used + need <= 30,500 MiB); cap_mib: watchdog cap
+run:
+  "Qwen3-Reranker-0.6B (llama.cpp)":
+    key: q06r
+    kind: reranker
+    hf: {repo: Qwen/Qwen3-Reranker-0.6B, revision: e61197ed45024b0ed8a2d74b80b4d909f1255473}
+    client: rerank_endpoint
+    sets: {J: qwen3, B: qwen3}
+    image: b9246
+    argv: "-c 8192 -b 3072 -ub 3072 -fa on -ngl 99 --reranking --cache-ram 0"
+    argv_from: "experiments/E18_table_gapfill/results/arms_rr.jsonl (model l06, arm f16); E9 rr9.py, E31 rr31.py, E45/E51 rr45/rr51.py"
+    lora_pos: end
+    per_req: 30
+    template: "from the GGUF (Qwen3-Reranker chat template, yes/no head as cls.output; see pipeline/build.py)"
+    need_mib: 6000
+    cap_mib: 9000
+  "Qwen3-Reranker-4B":
+    key: q4br
+    kind: reranker
+    hf: {repo: Qwen/Qwen3-Reranker-4B, revision: 22e683669bc0f0bd69640a1354a6d0aebcfeede5}
+    client: rerank_endpoint
+    sets: {J: qwen3, B: qwen3}
+    image: b9246
+    argv: "-c 4096 -np 2 -b 1024 -ub 1024 -fa on -ngl 99 --reranking --cache-ram 0"
+    argv_from: "experiments/E18_table_gapfill/results/arms_rr.jsonl (model l4b, arm f16)"
+    lora_pos: end
+    per_req: 30
+    need_mib: 10500
+    cap_mib: 12000
+  "lb-reranker-0.5B":
+    key: lb
+    kind: reranker
+    hf: {repo: lightblue/lb-reranker-0.5B-v1.0, revision: 981d1731ecd3cc2f8d5c32b7cdeb7e962615c864}
+    client: logprob
+    builder: lb          # chat template, LB system prompt; score = expected grade over "1".."7"
+    sets: {J: lb-0.5b, B: lb-0.5b}
+    image: b9246
+    argv: "-c {ctx} -np {np} -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    params: {np: 8, ctx: 8192, threads: 8, nprobs: 64}   # ctx = 1024 * np
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl (E21 ll21b.py; same in E30/E47/E49/E52)"
+    lora_pos: after_m
+    need_mib: 4000
+    cap_mib: 8000
+  "mxbai-rerank-base-v2":
+    key: mxb
+    kind: reranker
+    hf: {repo: mixedbread-ai/mxbai-rerank-base-v2, revision: 3ea9d4dffa7d12a4f366be8e275c349de9fc9865}
+    client: logprob
+    builder: mxb         # "query: ... document: ... Relevance:" in the Qwen chat frame; score = logprob("1") - logprob("0")
+    sets: {J: mxbai-base, B: mxbai-base}
+    image: b9246
+    argv: "-c {ctx} -np {np} -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    params: {np: 8, ctx: 8192, threads: 8, nprobs: 64}
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl; experiments/E49_cov_main_table/results/argv49.jsonl"
+    lora_pos: after_m
+    need_mib: 4000
+    cap_mib: 8000
+  "mxbai-rerank-large-v2":
+    key: mxl
+    kind: reranker
+    hf: {repo: mixedbread-ai/mxbai-rerank-large-v2, revision: ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6}
+    client: logprob
+    builder: mxl
+    sets: {J: mxbai-large, B: mxbai-large}
+    image: b9246
+    argv: "-c {ctx} -np {np} -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    params: {np: 8, ctx: 8192, threads: 8, nprobs: 64}
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl; experiments/E49_cov_main_table/results/argv49.jsonl"
+    lora_pos: after_m
+    need_mib: 7000
+    cap_mib: 10000
+  "RankZephyr-7B":
+    key: rz
+    kind: listwise
+    hf: {repo: castorini/rank_zephyr_7b_v1_full, revision: aa11d9da444ec3490827656c3b961d5c5f3af0eb}
+    client: listwise     # E6 rz.py (rank_llm 0.25.7 replica) + E21 rzll21.py generate(); window 20, stride 10, depth 100
+    sets: {B: rzpools}   # data/rzpools/<pool>.json (untruncated passages; the prompt cuts to 300 words)
+    image: b9246
+    argv: "-c {ctx} -np {np} -b 2048 -ub 512 -fa on -ngl 99 --cache-ram 0 -ctk f16 -ctv f16 --seed 0"
+    params: {np: 4, ctx: 17408}   # ctx = 4352 * np; -np 1 (ctx 4352) for bit-exact checks
+    argv_from: "experiments/E21_precision_ladder/results/rz_ll_arms.jsonl; experiments/E70_rankzephyr_gaps/results/argv70.jsonl"
+    lora_pos: after_m
+    need_mib: 7500
+    cap_mib: 9000
+  "harrier-270m":
+    key: harrier
+    kind: embedder
+    hf: {repo: microsoft/harrier-oss-v1-270m, revision: 31de22b673913c7d658c0f03f792d77c2dcf8ebd}
+    client: embed
+    builder: harrier
+    sets: {J: harrier-270m, B: harrier-270m}
+    image: b9246
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl (E21 ll21h.py); E67 ll67.py (padded model)"
+    params: {bs: 16, scope: union, vector_dtype: float32}
+    lora_pos: after_m
+    need_mib: 3000
+    cap_mib: 6000
+  "Qwen3-Embedding-0.6B":
+    key: q06e
+    kind: embedder
+    hf: {repo: Qwen/Qwen3-Embedding-0.6B, revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3}
+    client: embed
+    builder: qwen3emb
+    sets: {J: qwen3, B: qwen3}
+    image: b9246          # F16 references (E16); the repaired arms (E39-E51) ran on b9246-pr27715 (E39: identical output)
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E16_mixed_precision_embeddings/results/arms_ll.jsonl; E39/E44/E46/E51 arms records (BEIR: -c 8192, E10)"
+    params: {bs: 16, scope: union, vector_dtype: float16}   # union of all ten DL sets (E16); vectors stored as float16
+    lora_pos: end
+    need_mib: 4000
+    cap_mib: 8000
+  "Qwen3-Embedding-4B":
+    key: q4be
+    kind: embedder
+    hf: {repo: Qwen/Qwen3-Embedding-4B, revision: 5cf2132abc99cad020ac570b19d031efec650f2b}
+    client: embed
+    builder: qwen3emb
+    sets: {J: qwen3, B: qwen3}
+    image: b9246
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E16_mixed_precision_embeddings/results/arms_ll.jsonl"
+    params: {bs: 16, scope: union, vector_dtype: float16}
+    lora_pos: end
+    need_mib: 11000
+    cap_mib: 14000
+  "Qwen3-Embedding-8B":
+    key: q8be
+    kind: embedder
+    hf: {repo: Qwen/Qwen3-Embedding-8B, revision: 1d8ad4ca9b3dd8059ad90a75d4983776a23d44af}
+    client: embed
+    builder: qwen3emb
+    sets: {J: qwen3, B: qwen3}
+    image: b9246-pr27715  # every 8B arm incl. its F16 reference (E45, E51, E52)
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E45_lowrank_pool/results/arms_emb45.jsonl (BEIR: -c 8192)"
+    params: {bs: 16, scope: union, vector_dtype: float16}
+    lora_pos: end
+    need_mib: 18000
+    cap_mib: 20000
+  "e5-mistral-7b-instruct":
+    key: e5
+    kind: embedder
+    hf: {repo: intfloat/e5-mistral-7b-instruct, revision: d62cc4417be0e3289c03dd459d1ef2d137e2554e}
+    client: embed
+    builder: e5           # DL uncut (E9 emb9); BEIR: e5_cut (E66 prep66)
+    sets: {J: mistral, B: mistral}
+    image: b9246
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl (E21 ll21b.py)"
+    params: {bs: 16, scope: union, vector_dtype: float32}
+    lora_pos: after_m
+    need_mib: 16000
+    cap_mib: 18000
+  "KaLM-mini":
+    key: kalm
+    kind: embedder
+    hf: {repo: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5, revision: fcff2f8a54e4cd96b7766fef1ee960a43d42bb3c}
+    client: embed
+    builder: kalm
+    sets: {J: kalm-mini, B: kalm-mini}
+    image: b9246
+    argv: "--embedding --pooling mean -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl (E21 ll21b.py); experiments/E49_cov_main_table/results/argv49.jsonl"
+    params: {bs: 16, scope: union, vector_dtype: float32}
+    lora_pos: after_m
+    need_mib: 3000
+    cap_mib: 6000
+  "GME-Qwen2-VL-2B":
+    key: gme
+    kind: embedder
+    hf: {repo: Alibaba-NLP/gme-Qwen2-VL-2B-Instruct, revision: 9cfa6413f704a7c1cf5064d240748e10c876b286}
+    client: embed
+    builder: gme
+    sets: {J: gme-2b, B: gme-2b}
+    image: b9246
+    argv: "--embedding --pooling last -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E21_precision_ladder/results/arms_llb.jsonl; experiments/E49_cov_main_table/results/argv49.jsonl"
+    params: {bs: 16, scope: union, vector_dtype: float32}
+    lora_pos: after_m
+    need_mib: 6000
+    cap_mib: 9000
+  "EmbeddingGemma-300m":
+    key: eg
+    kind: embedder
+    hf: {repo: google/embeddinggemma-300m, revision: "local staged copy (E42 models/hf/embeddinggemma-300m; gated repo, not in the HF cache)"}
+    client: embed
+    builder: eg_st        # ST prompts "task: search result | query: " / "title: none | text: ", <bos> ... <eos>
+    sets: {J: eg1, B: eg1}
+    image: b9246          # E42 crun42.sh defaults to b11459; the 300m arms ran on b9246 (lowq42*.sh, beirq42.sh)
+    argv: "--embedding --pooling mean -c 32768 -np 32 -b 8192 -ub 8192 -fa on -ngl 99 --cache-ram 0 -lv 4"
+    argv_from: "RECONSTRUCTED: experiments/E42_embeddinggemma_qat/scripts/crun42.sh FLAGS_DEF (the run argv is only in unshipped server logs)"
+    params: {bs: 64, scope: union, vector_dtype: float32}
+    lora_pos: end
+    need_mib: 6000
+    cap_mib: 9000
+  "granite-embedding-311m":
+    key: g311
+    kind: embedder
+    hf: {repo: ibm-granite/granite-embedding-311m-multilingual-r2, revision: 44399559930365213510b1ee2eb15ded83374f0e}
+    client: embed
+    builder: g311
+    sets: {J: g311, B: g311}
+    image: b9246
+    argv: "--embedding --pooling cls -c 4096 -b 2048 -ub 2048 -fa on -ngl 99 --cache-ram 0 -lv 4 -ctk f16 -ctv f16"
+    argv_from: "experiments/E26_granite_encoders/results/arms_llb.jsonl; experiments/E49_cov_main_table/results/argv49.jsonl"
+    params: {bs: 16, scope: union, vector_dtype: float32}
+    lora_pos: after_m
+    need_mib: 3000
+    cap_mib: 6000
+  "jina-embeddings-v5-text-nano":
+    key: jina
+    kind: embedder
+    hf: {repo: jinaai/jina-embeddings-v5-text-nano-retrieval, revision: ac5d898c8d382b17167c33e5c8af644a3519b47d}
+    client: embed
+    builder: jina_text    # text input with "Query: " / "Document: ", passages cut to 512 server tokens; each set on its own
+    sets: {J: qwen3, B: qwen3}   # E9's sets (texts cut again by the server tokenizer)
+    image: b9246
+    argv: "--embedding -c 4096 -ub 768 -fa on -ngl 99 --cache-ram 0"
+    argv_from: "experiments/E33_jina_v5_dl/results/arms.jsonl; experiments/E49_cov_main_table/results/argv49.jsonl"
+    params: {bs: 16, scope: per_set, vector_dtype: float32, cut: true}
+    lora_pos: after_m
+    need_mib: 3000
+    cap_mib: 6000
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Build side (pipeline/build.py): recipe per model. Read only by build.py; pipeline/cells.py reads `models` and `families`.
+#   hf            Hugging Face repo and the snapshot revision the GGUFs were converted from (local HF cache refs/main)
+#   stage         pre-step before conversion (pipeline/build.py docstring); stage_name = staged folder name, which the
+#                 converter writes into the file as general.name (so it is part of the recorded bytes)
+#   converter     convert_hf_to_gguf (b9246 source, unchanged) or a wrapper in pipeline/convert/; converter_tok: the
+#                 text-tokenizer variant the imatrix was computed on
+#   file          basename of the GGUF files: <file>-F16.gguf, <file>-<TYPE>.gguf, <file>-ims-<TYPE>.gguf
+#   levels        plain llama-quantize types of Table 1 (Q2_K is the extra column)
+#   imatrix       recipe (cpu361: CPU, -c 512, --parse-special, --no-ppl, --chunks 361; e31: GPU, -c 512, defaults),
+#                 calibration text key (src/quant_calib.py), on_tok: computed on the "tok" F16, no_add_eos: add_eos override,
+#                 extra: further llama-imatrix options, calib_dir: in-container directory of the text (stored in the file)
+#   sha256        recorded hashes of files the runs used (experiments' gguf*.txt / sha256*.txt / logs; see the source
+#                 comments); several values for one file name are listed as a list (different builds, see note)
+build:
+  "Qwen3-Reranker-0.6B (llama.cpp)":
+    hf: {repo: Qwen/Qwen3-Reranker-0.6B, revision: e61197ed45024b0ed8a2d74b80b4d909f1255473}
+    stage: qwen3_reranker        # folder must be named Qwen3-Reranker-*: otherwise the yes/no head (cls.output) is dropped
+    stage_name: Qwen3-Reranker-0.6B
+    converter: convert_hf_to_gguf
+    file: Qwen3-Reranker-0.6B
+    f16_bytes: 1197633920
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: e31, key: msmarco, calib: e27_qwen3, note: "E31 imat31.sh: llama-imatrix on the GPU, -c 512, E27 calib_msmarco_qwen3.txt (128 MS MARCO train queries x {relevant, random}); used for ims Q4_K_M (E31), Q3_K_M (E51), Q5_K_M/Q6_K (E45)"}
+    sha256:                      # E56 sha256_inputs56.txt / gguf56.txt (inputs of later runs; same files as E8/E9/E18)
+      Qwen3-Reranker-0.6B-F16.gguf: fb920392a11edbc0f22ee5c910ea335ef17abebcd6b2f4acc48ad3a613f0488b
+      Qwen3-Reranker-0.6B-Q8_0.gguf: dd1e445fc6ebd268502137648e1508c810e3bb6b54361cdc76cab3a26cd93bdf
+      Qwen3-Reranker-0.6B-Q5_K_M.gguf: a1cc2982ac3d332a17b51bfbce3475fc5a60393a9a8b697e7a1da084d2648107
+      Qwen3-Reranker-0.6B-Q4_K_M.gguf: 08525f7326f12649c5e670418cdb8b82f61a1f49a23033a423fb13db9038f171
+      Qwen3-Reranker-0.6B-Q4_K_M-ims.gguf: ae596a3dae1abe6a36ea7e0e4c83bd9a412981a1c278c5d4d48df8cc944277b8
+      Qwen3-Reranker-0.6B-Q5_K_M-ims.gguf: 720104db94647739393fc750a464f0c0633c4ed149c42ae7370f4006c0436952
+      imatrix-msmarco.gguf: 7bfd38034fcac64160423b6fa40501c7322917b75ce5cb6adca7316caa4d55d9
+    missing: "E40's plain Q5_K_M / Q3_K_M (bases of E45 q5_plain and the E51 0.6B Q3 adapter arms) are not on disk and not recorded"
+  "Qwen3-Reranker-4B":
+    hf: {repo: Qwen/Qwen3-Reranker-4B, revision: 22e683669bc0f0bd69640a1354a6d0aebcfeede5}
+    stage: qwen3_reranker
+    stage_name: Qwen3-Reranker-4B
+    converter: convert_hf_to_gguf
+    file: Qwen3-Reranker-4B
+    f16_bytes: 8049922528
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: e31, key: msmarco-4b, calib: e27_qwen3, note: "as 0.6B; the 4B arm used is q4_k_m_imat_ms (not *_c8192)"}
+    sha256:
+      Qwen3-Reranker-4B-Q5_K_M.gguf: efbc565be0b1727d1d8bc015a30d70b222ceec684a4d943e75d0ebf3204c0c12   # E65 gguf65.txt
+  "lb-reranker-0.5B":
+    hf: {repo: lightblue/lb-reranker-0.5B-v1.0, revision: 981d1731ecd3cc2f8d5c32b7cdeb7e962615c864}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: lb-reranker-0.5B
+    f16_bytes: 994158144
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: lb, calib: e47_lb, calib_dir: /o}
+    sha256:                      # E52 gguf52.txt, conv52.log
+      lb-reranker-0.5B-F16.gguf: aa61ea47016ad7e091261ac055b190e46bf5f4ef6464a680a7330478ae4a4e7d
+      lb-reranker-0.5B-Q8_0.gguf: 1453e3a6c9335b090e8e2d360b1b26bdf7084bd7030313d5d01a6b0dcee0f7ac
+      lb-reranker-0.5B-Q6_K.gguf: 7863a8cd38a0872fcfbc80af0a5ea14d37072969c6f0513c874a6330383616e4
+      lb-reranker-0.5B-Q5_K_M.gguf: 1d646a349ec475334fa82e357e3c3c4e87b4ed897d18d3de84ab6f741c56a1a9
+      lb-reranker-0.5B-Q2_K.gguf: ca23dfd96d8474e8c7fdae79c6a86defa2b5ad524503ece4bc5b1754c1b58456
+      imatrix-lb.gguf: 866ca30c8e5f52dbfaecc7aa5ac44009bb5ac781d672a958d4e8adc30b4ed185   # on-disk E47 file (8 threads)
+      lb-reranker-0.5B-ims-Q2_K.gguf: 24efbfca66c5a1f456cac5cd8f1fdc3a47ecf243773ba895a401cfb857d72013
+  "mxbai-rerank-base-v2":
+    hf: {repo: mixedbread-ai/mxbai-rerank-base-v2, revision: 3ea9d4dffa7d12a4f366be8e275c349de9fc9865}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: mxbai-rerank-base-v2
+    f16_bytes: 994155904
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: mxb, calib: e47_mxb, calib_dir: /o}
+    sha256:
+      mxbai-rerank-base-v2-F16.gguf: 4cd4497f090e16e1973d96fa6d99781fd16ea93d51a01b7f3917dc482caa68ba   # on-disk E47/E49 file
+      mxbai-rerank-base-v2-Q8_0.gguf: 9cd64610ca4e3fa44567a23f4d68017b5b2626a924768ae7494cb42fd63f20dc
+      mxbai-rerank-base-v2-Q6_K.gguf: 4f691621584357b30849e2ceedc880a7d096f7374754b63e04e43a9bb8cfe4af
+      mxbai-rerank-base-v2-Q5_K_M.gguf: 63e766328601933f7949bd054548882a57073081c514b44ce05c414b1d59f0d3
+      mxbai-rerank-base-v2-Q2_K.gguf: 92e3688c9ff7ad2e35f83392cfecfe5f584d101d3be8cd18b77714347d449157
+  "mxbai-rerank-large-v2":
+    hf: {repo: mixedbread-ai/mxbai-rerank-large-v2, revision: ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: mxbai-rerank-large-v2
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: mxl, calib: e47_mxl, calib_dir: /o}
+    sha256:
+      mxbai-rerank-large-v2-Q8_0.gguf: c857d45e34a8a2dca7dd537963962e61cd35f4b4e6d0323f9ef76d8c0a5b360e
+      mxbai-rerank-large-v2-Q6_K.gguf: 7e5039d8947bea94f69d308457a9f97ff09917f8424208422bc3d5d984df1e1a
+      mxbai-rerank-large-v2-Q5_K_M.gguf: 0f4dcc61e6295f7f439663b373c3d90deda88ba644fe76a38d5c95dfe766e077
+      mxbai-rerank-large-v2-Q2_K.gguf: d995e12b92b0e18aff80c6110fe7abc4154cce9bc74ae7feb7a27741c71d1240
+  "RankZephyr-7B":
+    hf: {repo: castorini/rank_zephyr_7b_v1_full, revision: aa11d9da444ec3490827656c3b961d5c5f3af0eb}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: rank_zephyr_7b
+    f16_bytes: 14484732352
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: rz, calib: e47_rz, calib_dir: /o, no_add_eos: true, note: "calibration = rank_llm prompts (src/clients listwise prompt builder), E47 prep47rz.py"}
+    sha256:                      # E52 gguf52.txt, E70 gguf70.txt
+      rank_zephyr_7b-F16.gguf: 2a68918f02c8c2b8588c2e6ebeebf9faef5fd2dbe366ec56225477c5d502e0c9   # on-disk E47 file
+      rank_zephyr_7b-Q8_0.gguf: 394c6e0e5152eb525b44e797befff49c67f1b933e90904c3f005b13d685e57b4
+      rank_zephyr_7b-Q6_K.gguf: df30a12cae3fcbc47461950e006db000d1b47e53134154a0ef2557c0596bd49b
+      rank_zephyr_7b-Q5_K_M.gguf: ead40c8950aece5a812cddcbd6f8cab5366819dfff549fd6ac5ded096b0297ec
+      rank_zephyr_7b-Q4_K_M.gguf: a1fadea2d102cb17c79957e6390c50f25a127875642aa3fa3ca3d3375cf45cfc
+      rank_zephyr_7b-Q3_K_M.gguf: 74e3e4b435b0068515d9166d7aa235eee8e2258994db40dbb0747dfbb0082d52   # E69 rebuild, base of the E70 adapters
+      rank_zephyr_7b-Q2_K.gguf: 821cb13cdce9c4ceb6e2292a4a4e5b6c88201d6309cc713b2c8185f41504101f
+      rank_zephyr_7b-ims-Q3_K_M.gguf: 0b2001abf1d268432453f2c6ca86aedba64a58884f5f33e7879431b7fa91f8fc
+  "harrier-270m":
+    hf: {repo: microsoft/harrier-oss-v1-270m, revision: 31de22b673913c7d658c0f03f792d77c2dcf8ebd}
+    stage: harrier_pad768        # Table 1 uses E67's zero-padded model (640 -> 768); stage "harrier" gives the original files
+    stage_name: pad768/harrier-270m
+    converter: convert_harrier
+    converter_tok: convert_harrier   # + --gemma4-vocab (build.py --tok)
+    file: harrier-270m-pad768
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    quant_args: {Q8_0: ["--token-embedding-type", "q8_0"]}   # E67 TOKQ8=1 file for Q8_0 ("pq8_0"); Q6_K..Q2_K default recipe ("pdef", suffix -def)
+    imatrix: {recipe: cpu361, key: harrier-pad768, calib: e47_harrier, on_tok: true, no_add_eos: true}
+    note: "the original (unpadded) files: stage harrier, stage_name harrier-270m, file harrier-270m (F16 reference arm of the padded cells)"
+    sha256:                      # E66 gguf66.txt, E67 logs/imat67_sha256.txt, E52 conv52.log / gguf52.txt
+      harrier-270m-pad768-F16.gguf: 348475bbebc12a8d7d43a5fd342bb50cb51a1c813326113be56c35a5af4c9c7f
+      harrier-270m-pad768-tok-F16.gguf: fa965c26a5674ebdc5f0d3325274481ba821865cbd9a70a2dd0184ff15a694fb
+      harrier-270m-pad768-Q8_0.gguf: 427eb70ca9b4b6d361a2789f262b8e568bfbe82011d1d33f5cdfb5315bbddb48   # = E66's def-Q8_0 record: for Q8_0 the token table is Q8_0 by default
+      harrier-270m-pad768-def-Q6_K.gguf: 881d0ae1f2a7dc10a188ab2f34d5c5266e7cc2d838b03892462046c5466d1334
+      harrier-270m-pad768-def-Q5_K_M.gguf: 7ce824394318efca5d899687dbd84230e7b045e2485bdbef945087c1021c1347
+      harrier-270m-pad768-def-Q4_K_M.gguf: 79316a28960bbe70256798490cef98889b87bb256a54e8b48c54fec987dd0898
+      harrier-270m-pad768-def-Q3_K_M.gguf: b369e48a2f37bf3c40777616aeb9ad196198db3e82e4cdfeb7b79026859d8f8a
+      harrier-270m-pad768-def-Q2_K.gguf: 83529a00c0c94c281de712ccaf04f4a5da5d45a8df4aa6a666b4a53743ae468a
+      harrier-270m-pad768-ims-Q4_K_M.gguf: 587daf82d3c3a0d3dee808a3e2bb13dcf88e6f8d3d73ac3e9307ea4e0421a204
+      harrier-270m-pad768-ims-Q3_K_M.gguf: 9e2a9dcb79b2c3226e7e26af391d12d3927fb2b9e6ae850523e2101ffaed6524
+      imatrix-harrier-pad768.gguf: 55a230da5c8c65c9ac19d641e0499847aac1c9efad7f515343665e87630bee83
+      harrier-270m-F16.gguf: 49f51b93b5f5d70babcf758e95c060e5e3270b274010f5338720e032cbd69584
+      harrier-270m-tok-F16.gguf: 5292ca507dc32290fb11dd1e50e1849ec214764f8582323b7ebd1d80d90ffd00
+  "Qwen3-Embedding-0.6B":
+    hf: {repo: Qwen/Qwen3-Embedding-0.6B, revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3}
+    stage: qwen3_embedding
+    stage_name: Qwen3-Embedding-0.6B
+    converter: convert_hf_to_gguf
+    file: Qwen3-Embedding-0.6B
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: q06-ms, calib: e44_ms, note: "DL J/B +imatrix cells: E46 imatrix (361 chunks, calib_ms); BEIR +imatrix and every +imatrix+cov: E44 imatrix-q06-ms (340 chunks: E44 ran without --chunks, the text holds 340)"}
+    sha256:                      # E56 sha256_inputs56.txt, E46 sha256_e44_inputs.txt
+      Qwen3-Embedding-0.6B-F16.gguf: 4ab8a17a458d732268021fce09037d96d9206398ff0ee32e9f662e6843da45a3
+      Qwen3-Embedding-0.6B-Q5_K_M.gguf: 7ee1f6c7ef05a3d468c6c3db1854c6de763b66082329879da98e7da2b5331bd6
+      Qwen3-Embedding-0.6B-Q4_K_M.gguf: 1884d4e958775db717c52ce7cfd2d2ca32e3451ee3adfe6f1a06250852980239
+      Qwen3-Embedding-0.6B-Q3_K_M.gguf: 199c7f5318c6aeffd4f96e80fc485cba7fee668b4f8b2f9b78e1db558eb25a87
+      imatrix-q06-ms.gguf: b2b838f9ca19b272792e53923db21b5f49dad81a5ff5330e59c77c62798704b0
+    missing: "the Q5_K_M quantize command (E10 quant_ladder.sh omits it) and E16's ll_q5_k_m launcher; the file exists (E10 models/gguf)"
+  "Qwen3-Embedding-4B":
+    hf: {repo: Qwen/Qwen3-Embedding-4B, revision: 5cf2132abc99cad020ac570b19d031efec650f2b}
+    stage: qwen3_embedding
+    stage_name: Qwen3-Embedding-4B
+    converter: convert_hf_to_gguf
+    file: Qwen3-Embedding-4B
+    f16_bytes: 8049889824
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: q4b-ms, calib: e44_ms, chunks: null, note: "E44 build4b.sh / imat44.sh (CPU, -t 8, no --chunks)"}
+    sha256:
+      Qwen3-Embedding-4B-F16.gguf: e8b4e85c8fcc26079d27418cf8d6a16df1a09890cba0966324a97280f91e782c   # E44 sha256_4b_f16.txt
+  "Qwen3-Embedding-8B":
+    hf: {repo: Qwen/Qwen3-Embedding-8B, revision: 1d8ad4ca9b3dd8059ad90a75d4983776a23d44af}
+    stage: qwen3_embedding
+    stage_name: Qwen3-Embedding-8B
+    converter: convert_hf_to_gguf
+    file: Qwen3-Embedding-8B
+    f16_bytes: 15141156384
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: q8b-ms, calib: e44_ms, chunks: null, note: "E45 gguf8b.sh imat (CPU, -t 8, no --chunks)"}
+    sha256:                      # E45 sha256_8b_f16.txt (rebuilt bit-identically by E52), E52 gguf52.txt
+      Qwen3-Embedding-8B-F16.gguf: 9a2dfcc2e867828909456dd52a69e3775b677bdce1816f7cc55f3657393e7e53
+      Qwen3-Embedding-8B-Q8_0.gguf: d20ddc71e8a5c4344f2343481e242233a997dc5eaff442427a945836c97b4deb
+      Qwen3-Embedding-8B-Q6_K.gguf: 25e215d4283e3a48ca65a622b70a357599fd480282f48a3ecd6e3e8828d92a66
+      Qwen3-Embedding-8B-Q5_K_M.gguf: 022d33b4e2d97ef09a74feb13ef368cb7ca3a610ea2fb3e107199fa72c226e78
+      Qwen3-Embedding-8B-Q3_K_M.gguf: 210be246e709fcc516db92b6e4acefcd10853cc4340d46e5de6574e5c7fbe84f
+      Qwen3-Embedding-8B-Q2_K.gguf: 78b508df3068fb7c9695a6df04876c777947123b6809b570f6779fc608a38ff9
+  "e5-mistral-7b-instruct":
+    hf: {repo: intfloat/e5-mistral-7b-instruct, revision: d62cc4417be0e3289c03dd459d1ef2d137e2554e}
+    stage: e5_mistral            # config MistralModel -> MistralForCausalLM, top-level files only (E21 staged copy)
+    stage_name: e5-mistral-7b
+    converter: convert_hf_to_gguf
+    file: e5-mistral-7b
+    f16_bytes: 14222588000
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: e5, calib: e47_e5, calib_dir: /o, no_add_eos: true}
+    sha256:                      # E52 conv52.log (F16 rebuilt three times, same hash), gguf52.txt; E66 gguf66.txt
+      e5-mistral-7b-F16.gguf: c8a084a07720675f1f06cd485ad485724e2949b2a06331d240ecfbfe0a472ad3
+      e5-mistral-7b-Q8_0.gguf: a552d895fc9245f236178b4d57c1b8d33cac8f37268f5e52011556f4950ad857
+      e5-mistral-7b-Q6_K.gguf: 52669d2b9741194c9d4117d164e2cccf9722b4a0bce7099aadce18f2d41b5702
+      e5-mistral-7b-Q5_K_M.gguf: 26acc3097f1daf43e664e0bd198b166bd9b8c18ae27f3c216566b45631ebf99a
+      e5-mistral-7b-Q4_K_M.gguf: 5f8d94ddbcdf0d70d286bbd9d5e6a6e2035f7992accac1974daca0c2b3d0fc39
+      e5-mistral-7b-Q3_K_M.gguf: 6ca4c03ee44ef2ba62439a06073317223c1b111c85cc125bcf61908ae4c88e7a
+      e5-mistral-7b-Q2_K.gguf: 0867a2a49d8ef1faf5aac8f842a96717983a788d66abed29662fd2c3788b2174
+      e5-mistral-7b-ims-Q3_K_M.gguf: 39b136df8a3c27fa6017b98fd7e59e50ca925214a4ec4e5426f8c00c71977f73
+      e5-mistral-7b-ims-Q2_K.gguf: a55ac3c94f21b6da2feaabfab419aa3f636e8e246c27a17927b8dde764db8f5c
+  "KaLM-mini":
+    hf: {repo: HIT-TMG/KaLM-embedding-multilingual-mini-instruct-v1.5, revision: fcff2f8a54e4cd96b7766fef1ee960a43d42bb3c}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: KaLM-mini
+    f16_bytes: 994154208
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: kalm, calib: e47_kalm, calib_dir: /o}
+    sha256:                      # E48 sha256_48.txt / E56, E52 gguf52.txt, E56 sha256_inputs56.txt
+      KaLM-mini-F16.gguf: c8ba1f4c637aea3f384aaef1011c8fd57ee5b6f2e441552011a151ff4971921b
+      KaLM-mini-Q8_0.gguf: 82ec37ea9cb0d63b19cc1b0b6cc892fb580e0dab4158636ea73e6916c097f1c3
+      KaLM-mini-Q6_K.gguf: e70edd96c261fb8e7fa5040ca92d86ccaba98df3dee48e4d5e4c823c076f08b0
+      KaLM-mini-Q5_K_M.gguf: ece1f18b06f87734027a5579893a794252a2721bf4b85f5e832bc136ae0a551e
+      KaLM-mini-Q4_K_M.gguf: 379135d344f902431677ecd9f85e232cb75b01836c6a8dc34a2a5f125b9c309f
+      KaLM-mini-Q3_K_M.gguf: 38b816a7331accb9f52a894f0afa36408690262e83f113c58c1258610a76ba43
+      KaLM-mini-Q2_K.gguf: 5e00272c54227722c9b39be98b5cb121d4965293e10988922706acba72e5d6fb
+      kalm_plain_cov_r8.gguf: f99a8297a4e360213f7fcf868a57226fdd5d3003e25dbf8dfb580c23f0462f12
+  "GME-Qwen2-VL-2B":
+    hf: {repo: Alibaba-NLP/gme-Qwen2-VL-2B-Instruct, revision: 9cfa6413f704a7c1cf5064d240748e10c876b286}
+    stage: none
+    converter: convert_hf_to_gguf
+    file: gme-Qwen2-VL-2B
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: gme, calib: e47_gme, calib_dir: /o}
+    sha256:
+      gme-Qwen2-VL-2B-Q8_0.gguf: a00b20e4969cf452a982ce9bc941b00bb400ac0e875525ed59e40fb241554a04
+      gme-Qwen2-VL-2B-Q6_K.gguf: ced6cd4ee1c0128cc08900c1603e254dce24b9ab15bf00af17a69e6ecb66409a
+      gme-Qwen2-VL-2B-Q5_K_M.gguf: fb3305f6ef97a8d96965b62875d4432b414b41ff722d33ca6a3dbb7e441a0fdd
+      gme-Qwen2-VL-2B-Q4_K_M.gguf: 739007393f24ac0db2c06912cb4a124db9d451a4cffba5d805a588d5b3415e88
+      gme-Qwen2-VL-2B-Q2_K.gguf: 2f6fb61b900e1ee0756625167a3806b3f4bbf14d89164aacd160f4030168fcd3
+  "EmbeddingGemma-300m":
+    hf: {repo: google/embeddinggemma-300m, revision: 57c266a7}   # short hash as recorded in the E42 report; gated repo, downloaded to a local folder
+    stage: local
+    stage_name: embeddinggemma-300m
+    stage_note: "huggingface-cli download google/embeddinggemma-300m --revision 57c266a7 --local-dir models/hf/embeddinggemma-300m"
+    converter: convert_hf_to_gguf
+    convert_args: ["--sentence-transformers-dense-modules"]   # 2_Dense / 3_Dense written as dense_2 / dense_3
+    outtype: f32                 # every plain level was quantized from the F32 GGUF (from F16 the bytes differ, E52)
+    file: eg300m
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: eg-ms, calib: e46_eg_ms, no_add_eos: true, note: "E46 build46_eg.sh from E42's F32"}
+    sha256:                      # E52 gguf52.txt / stored_sha.txt
+      eg300m-F32.gguf: 3fb735002c896fe22a9801875c4af57ce677f2dce314ce922f7b0e5104ddb3af   # on-disk E42 file (sha computed in phase 2)
+      eg300m-Q6_K.gguf: 11a0bec0b904e67cceb8cf8fc3313f5bdd3bd6f829f11958442381a97b783e76
+      eg300m-Q5_K_M.gguf: 50743954caa6f79340d153c3249ffd34fc1efaaba09ed27b044e28309604f8ba
+      eg300m-Q4_K_M.gguf: 089ffef2f058e9ffbd5088ed95cd75a26fea6fb224747368082f3d7b4d924c22   # from F32 (= E42's file); 0298cb8a... is from F16
+  "granite-embedding-311m":
+    hf: {repo: ibm-granite/granite-embedding-311m-multilingual-r2, revision: 44399559930365213510b1ee2eb15ded83374f0e}
+    stage: none
+    converter: convert_granite
+    converter_tok: convert_granite_tok
+    file: granite-311m
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: g311, calib: e47_g311, calib_dir: /o, on_tok: true, extra: ["-b", "512", "-ub", "512"]}
+    sha256:
+      granite-311m-F16.gguf: 3514367a68a8a7602cfa8151e0c01fe0e7cb75058e844709c31f82855438a455   # on-disk E47 file
+      granite-311m-Q8_0.gguf: 9ebad237d3e4edd5dd8863ad92624ae6468c440d21eb624cb9a24bf37dce197d
+      granite-311m-Q6_K.gguf: 0cd0322962c665c6e9779fde03c980f8de6285caa19828d870a4f81b2727990f
+      granite-311m-Q5_K_M.gguf: 4a11f5dd5871606f79f1e9fc5aaf721ae384ad0292241b4dc227f2a41806e225
+      granite-311m-Q4_K_M.gguf: 199c70f5a9e67f9472888678de9168fe15f56f3af4845293bdbf08df4c41811d
+      granite-311m-Q2_K.gguf: e66a413cb963b2f5eb3354d21758ae5f6910e13d2d4e9b217e3ef39c42084596
+  "jina-embeddings-v5-text-nano":
+    hf: {repo: jinaai/jina-embeddings-v5-text-nano-retrieval, revision: ac5d898c8d382b17167c33e5c8af644a3519b47d}
+    stage: official_gguf         # no conversion: jina's own F16 GGUF (v5-nano-retrieval-F16.gguf) is the level source (E8 quant_jina.sh)
+    file: v5-nano-retrieval
+    levels: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    imatrix: {recipe: cpu361, key: jina, calib: e47_jina, calib_dir: /o, no_add_eos: true, extra: ["-b", "512", "-ub", "512"]}
+    sha256:
+      v5-nano-retrieval-Q6_K.gguf: e49c4f0cc493523e1a5650f36b8b64ff07970021686f8bbaa1e7a962b4b594c9
+      v5-nano-retrieval-Q5_K_M.gguf: 765572391ed31976f2bf806d22dc61bac50ca0cb5ffc82bff3257ef783676e40
+      v5-nano-retrieval-Q4_K_M.gguf: 72f9d5bf42e3803e71e80a4498ce297e1fca6409bdffc43ca5cb6f0cbf16715d

@@ -1,0 +1,14 @@
+# Python packages inside the vLLM container used by side/vllm_formats.py, side/vllm_worker.py and side/llmc/:
+# vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90 (vLLM 0.30.0).
+# The image ships the first block; the second block was installed into it.
+vllm==0.30.0
+torch==2.13.0
+transformers==5.17.0
+tokenizers==0.23.2
+accelerate==1.15.0
+compressed-tensors==0.17.0
+safetensors==0.8.0
+huggingface_hub==1.32.0
+# installed into the container
+llmcompressor==0.14.0        # calibrated W4A16 / W8A8 checkpoints (side/llmc/quant_llmc.py)
+datasets                     # calibration text for llmcompressor; version not recorded
