@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "generator": "pipeline/transfer.py"
+ },
+ "thresholds": {
+  "ov10": 0.8811688311688313,
+  "err": 0.09937712172836027
+ },
+ "rows": {
+  "DL calibration": {
+   "configurations": 87,
+   "safe": 60,
+   "ov10": {
+    "right": 0.8620689655172413,
+    "safe_calls": 62,
+    "wrong_safe_calls": 7
+   },
+   "err": {
+    "right": 0.8275862068965517,
+    "safe_calls": 57,
+    "wrong_safe_calls": 6
+   }
+  },
+  "DL unseen": {
+   "configurations": 133,
+   "safe": 73,
+   "ov10": {
+    "right": 0.8872180451127819,
+    "safe_calls": 72,
+    "wrong_safe_calls": 7
+   },
+   "err": {
+    "right": 0.8571428571428571,
+    "safe_calls": 60,
+    "wrong_safe_calls": 3
+   }
+  },
+  "TREC-COVID": {
+   "configurations": 66,
+   "safe": 11,
+   "ov10": {
+    "right": 0.696969696969697,
+    "safe_calls": 31,
+    "wrong_safe_calls": 20
+   },
+   "err": {
+    "right": 0.8787878787878788,
+    "safe_calls": 19,
+    "wrong_safe_calls": 8
+   }
+  },
+  "BEIR top-30": {
+   "configurations": 20,
+   "safe": 7,
+   "ov10": {
+    "right": 0.8,
+    "safe_calls": 11,
+    "wrong_safe_calls": 4
+   },
+   "err": {
+    "right": 0.9,
+    "safe_calls": 5,
+    "wrong_safe_calls": 0
+   }
+  },
+  "NeuCLIR": {
+   "configurations": 23,
+   "safe": 7,
+   "ov10": {
+    "right": 0.5217391304347826,
+    "safe_calls": 18,
+    "wrong_safe_calls": 11
+   },
+   "err": {
+    "right": 0.782608695652174,
+    "safe_calls": 10,
+    "wrong_safe_calls": 4
+   }
+  },
+  "MIRACL-de": {
+   "configurations": 23,
+   "safe": 7,
+   "ov10": {
+    "right": 0.34782608695652173,
+    "safe_calls": 22,
+    "wrong_safe_calls": 15
+   },
+   "err": {
+    "right": 0.8260869565217391,
+    "safe_calls": 7,
+    "wrong_safe_calls": 2
+   }
+  },
+  "50-query": {
+   "configurations": 66,
+   "ov10": {
+    "right": 0.9143939393939394,
+    "safe_calls": 5.99,
+    "wrong_safe_calls": 0.32
+   },
+   "source": "experiments/E55_cpu_checks/results/b55e_recal_pad.json power_matched/res/ov10 (J+B mean)/subsample_tost"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{The check with DL-fitted thresholds: right calls (wrong of all safe calls) against each set's own verdicts (BEIR: DL's); 50-query: DL verdicts on 50 queries, mean of 200 draws.}
+\label{tab:transfer}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+set & configs & top-10 overlap & score error \\
+\midrule
+DL calibration & 87 & 86\% (7/62) & 83\% (6/57) \\
+DL unseen & 133 & 89\% (7/72) & 86\% (3/60) \\
+TREC-COVID & 66 & 70\% (20/31) & 88\% (8/19) \\
+\quad 50-query & 66 & 91\% (0.3/6) & -- \\
+BEIR top-30 & 20 & 80\% (4/11) & 90\% (0/5) \\
+NeuCLIR & 23 & 52\% (11/18) & 78\% (4/10) \\
+MIRACL-de & 23 & 35\% (15/22) & 83\% (2/7) \\
+\bottomrule
+\end{tabular}
+\end{table}

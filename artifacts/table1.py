@@ -91,21 +91,19 @@ def build(C):
     s = h["summary"]
     fbm = sorted({C.models[m]["short"] for m, _ in C.unmeasured_sizes()})
     fbl = [lv for lv in ("Q8_0", "Q6_K") if any(l2 == lv for _, l2 in C.unmeasured_sizes())]   # levels still estimated
-    cap = ("How far each model quantizes, and what the fixes add. nDCG@10 and its difference Δ to the model's own 16-bit "
-           "weights, both ×100, on the TREC DL19–23 judged pools (n = 277; RankZephyr: BM25 top-100 lists, n = 273). "
-           "Underlined: the smallest plain level that is equivalent within ±0.01 on both the judged pools and the BM25 "
-           "lists, together with every larger level; boxed: the smallest configuration with fixes equivalent on both. "
-           "Right: their file-size savings against F16 "
+    cap = ("How far each model quantizes, and what the fixes add: nDCG@10 and its difference Δ to the model's own 16-bit "
+           "weights, both ×100, on the DL19–23 judged pools (n = 277; RankZephyr: BM25 lists, n = 273). "
+           "Underlined: the smallest plain level equivalent on both DL lists, with every larger level; boxed: the smallest "
+           "equivalent configuration with fixes. Right: file-size savings against F16 "
            f"(median {100 * s['plain']['median']:.0f}% plain, {100 * s['fix']['median']:.0f}% with fixes).")
+    extra = [f"{mk} {cfglab(k.split('|')[0])} ({C.models[k.split('|')[1]]['short']})" for k, mk in marks.items()]
     notes = ["Red: below 16 bits, blue: above, darker with size (saturated from ±5). Green: file saving. Bold: not equivalent within ±1 "
-             "(±0.01 nDCG@10; TOST, 90% interval), i.e. a loss, on the judged pools; $^{b}$ equivalent on the judged pools but not on the BM25 lists. "
+             "(TOST), i.e. a loss, on the judged pools; $^{b}$ equivalent on the judged pools but not on the BM25 lists. "
              "ims: importance matrix (MS MARCO text); cov: low-rank adapter (rank 32; cov8: rank 8). "
-             "Savings: GGUF file plus adapter against the F16 file; = the plain level is already the smallest equivalent configuration. RankZephyr: all values on the BM25 lists. "
-             + (f"{'/'.join(fbl)} file size{'s' if len(fbl) > 1 or len(fbm) > 1 else ''} of {', '.join(fbm)} estimated from the Qwen3-Embedding-0.6B size ratios. " if fbm else "")
-             + "".join(f"{mk} {cfglab(k.split('|')[0])} ({C.models[k.split('|')[1]]['short']}), not a column. "
-                       for k, mk in marks.items())
-             + "harrier-270m is zero-padded from width 640 to 768 so that llama.cpp's 256-wide k-quant blocks apply "
-               "(exact). – not measured or not planned."]
+             "Savings: GGUF file plus adapter against F16; = the plain level is already the smallest. RankZephyr: BM25 lists. "
+             + (f"{'/'.join(fbl)} size of {', '.join(fbm)} estimated from Qwen3-Embedding-0.6B ratios. " if fbm else "")
+             + (" and ".join(extra) + ", not columns. " if extra else "")
+             + "harrier-270m is zero-padded to width 768 for the k-quant blocks (exact). –: not measured."]
     gaps = tuple(a0 for _, a0, _ in groups[1:])
     return Table("s_fixes", cap, heads, rows, groups=groups, align="l" + "r" * (len(heads) - 1), notes=notes, gaps=gaps)
 

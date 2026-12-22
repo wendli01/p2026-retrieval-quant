@@ -93,6 +93,18 @@ beds:
     pools: {scifact: scifact_q300_c100, nfcorpus: nfcorpus_q323_c100, fiqa: fiqa_q500_c100, scidocs: scidocs_q500_c100, arguana: arguana_q500_c100, trec-covid: trec-covid_q50_c100}
     script: "experiments/P1_c1_pilot/scripts/prep_data.py (by reference) -> P1 data/<fam>_<ds>30.json (fams qwen3, gemma); read by E8/E18 rerankers"
     note: "shallowly judged (10-25% of a top-10 list judged); used for the reranker BEIR check (Section 3) and the BEIR transfer set of the label-free check"
+  neuclir:
+    sets: [nfj2, nfb]
+    queries: "173 topics (2022: 45, 2023: 60, 2024: 68); nfb: 168 with a gainful document in the list"
+    source: "TREC NeuCLIR 2022-24, Persian news in the track's English machine translation: HF neuclir/neuclir1 rev eae8670c (config mt_docs, 2,232,016 documents, ODC-BY); English topics and gain qrels from trec.nist.gov/data/neuclir; query = topic description"
+    candidates: {nfj2: 34369, nfb: 17300}
+    build:
+      nfj2: "every judged document with gain > 0, filled up to 200 per topic with uniformly sampled gain-0 documents (seed 'E56-nf2-<topic>'); labels restricted to the candidates"
+      nfb: "BM25 top-100 for title + description over all documents (bm25s Lucene variant, k1 1.2, b 0.75, English stopwords, Snowball stemmer); rel = all gainful documents"
+    truncation: "title + ' ' + text cut to 512 tokens of each model's tokenizer (39-48% of the documents are longer)"
+    runs: "Qwen3 rerankers and Qwen3-Embedding-0.6B with their argv in configs/models.yaml; KaLM-mini with -c 8192 instead of -c 4096 (pass --argv); harrier-270m on the unpadded F16 / Q3_K_M files, not the zero-padded ones of Table 1; embedding vectors stored as float16"
+    script: "pipeline/neuclir_sets.py (lists), pipeline/run.py --dataset nf (runs), pipeline/neuclir.py (analysis); original: experiment E56"
+    shipped: "data/neuclir/perquery.json (per-topic values, this repository); experiments/E56_neuclir/data/pools.json and results/raw/ (NeuCLIR archive)"
   miracl-de:
     sets: [mir]
     queries: 305

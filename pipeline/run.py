@@ -12,7 +12,7 @@ server argv as recorded, adapter position, client parameters).
               e5, kalm, gme, eg, g311, jina)
   --config    label of the configuration (F16, Q4_K_M, Q3_K_M+imatrix+cov_r32, f16_b for a noise rerun, ...): the output
               directory name
-  --dataset   J (dl19j..dl23j), B (dl19b..dl23b), JB, cov (TREC-COVID covj, covb), beir30 (BEIR top-30 pools of the
+  --dataset   J (dl19j..dl23j), B (dl19b..dl23b), JB, cov (TREC-COVID covj, covb), nf (NeuCLIR nfj2, nfb), beir30 (BEIR top-30 pools of the
               rerankers), a comma list of set names, or beir (full SciFact/NFCorpus/ArguAna corpora, embedders, needs
               --tok-file with the pretokenised corpus as E49 prep49beir.py / E66 prep66.py wrote it)
   --gguf      the GGUF file; --lora an adapter GGUF (pipeline/adapter.py)
@@ -49,7 +49,7 @@ import yaml  # noqa: E402
 import sets as SETS  # noqa: E402
 from llamacpp import Server  # noqa: E402
 
-GROUPS = {"cov": ["covj", "covb"], "beir30": ["scifact30", "nfcorpus30", "arguana30"]}
+GROUPS = {"cov": ["covj", "covb"], "nf": ["nfj2", "nfb"], "beir30": ["scifact30", "nfcorpus30", "arguana30"]}
 BEIR_INSTR = {"scifact": "Given a scientific claim, retrieve documents that support or refute the claim",
               "nfcorpus": "Given a question, retrieve relevant documents that best answer the question",
               "arguana": "Given a claim, find documents that refute the claim"}   # E10 ll_emb.py INSTR
@@ -135,7 +135,12 @@ def main():
 
     def load(sn):
         bed = "J" if sn.endswith("j") else "B"
-        s = SETS.load_set(R["sets"].get(bed, R["sets"].get("J")), sn, a.sets_dir)
+        prefix = R["sets"].get(bed, R["sets"].get("J"))
+        if sn in GROUPS["nf"]:   # pipeline/neuclir_sets.py: Qwen3-cut text for the Qwen3 rerankers, uncut for the embedders
+            if R["client"] not in ("rerank_endpoint", "embed"):
+                raise SystemExit(f"no NeuCLIR set files for {name}")
+            prefix = "raw" if R["client"] == "embed" else "qwen3"
+        s = SETS.load_set(prefix, sn, a.sets_dir)
         if a.limit:
             s["qids"] = s["qids"][:a.limit]
         return s

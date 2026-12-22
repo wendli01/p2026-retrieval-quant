@@ -1,23 +1,22 @@
 # Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits
 
 This repository accompanies the WSDM 2027 short paper "Quantize, Repair, Check: How Far LLM Embedders and Rerankers
-Can Go Below 16 Bits" (under review, anonymized).
+Can Go Below 16 Bits" by Lorenz Wendlinger, Wissal Messikh, Michael Dinzinger and Florian Wahl.
 
 It contains one pipeline from Hugging Face checkpoints to the paper's table, figures and quoted numbers: building the
 GGUF files, imatrices and adapters, scoring the test collections with llama.cpp, the statistics, and the side checks
-the paper cites. Per-query results are in a separate archive (see below).
+the paper cites. Per-query results are in two separate archives (see below).
 
 ## Citation
 
 If you use code or any results in this repository, please cite:
 
 ```bibtex
-@inproceedings{anonymous2027quantize,
+@inproceedings{wendlinger2027quantize,
   title     = {Quantize, Repair, Check: How Far {LLM} Embedders and Rerankers Can Go Below 16 Bits},
-  author    = {Anonymous},
-  booktitle = {Proceedings of the ACM International Conference on Web Search and Data Mining (WSDM '27)},
-  year      = {2027},
-  note      = {Under review}
+  author    = {Wendlinger, Lorenz and Messikh, Wissal and Dinzinger, Michael and Wahl, Florian},
+  booktitle = {Proceedings of the 20th ACM International Conference on Web Search and Data Mining (WSDM '27)},
+  year      = {2027}
 }
 ```
 
@@ -28,10 +27,12 @@ If you use code or any results in this repository, please cite:
 | `paper_short/tables/s_fixes.tex` | Table 1: how far each of the 16 models quantizes (plain GGUF levels Q8_0 to Q2_K) and what the repairs (imatrix, low-rank adapter, both) add, with file-size savings | `artifacts/table1.py` |
 | `paper_short/figures/f_fixes.pdf` | Figure 1: change in nDCG@10 against the size of the GGUF file plus adapter, per model | `artifacts/figure1.py` |
 | `paper_short/figures/f_check.pdf` | Figure 2: the label-free check (top-10 overlap with the 16-bit model) against the equivalence verdict | `artifacts/figure2.py` |
+| `paper_short/tables/transfer.tex` | Table 2: the check outside its calibration set (unseen DL configurations, TREC-COVID, BEIR, NeuCLIR, MIRACL-de) | `artifacts/table2.py` |
 
 The intermediate results they read are in `results/`: `cells.json` (the 421 cells of Table 1 / Figure 1 and the
 paired comparisons quoted in the text), `check.json` (the 87 calibration and 133 unseen configurations of Figure 2 and
-the Section 6 numbers) and `side.json` (the side checks of Sections 3-5 that are analyses of stored per-query data).
+the Section 6 numbers), `side.json` (the side checks of Sections 3-5 that are analyses of stored per-query data),
+`neuclir.json` (23 configurations of five models on NeuCLIR) and `transfer.json` (Table 2).
 
 ## Rebuilding the table, figures and numbers
 
@@ -42,10 +43,18 @@ package are in `requirements.txt` (host) and `requirements-vllm.txt` (vLLM conta
 uv run --no-project --with numpy --with matplotlib==3.11.2 python artifacts/table1.py      # paper_short/tables/s_fixes.tex
 uv run --no-project --with numpy --with matplotlib==3.11.2 python artifacts/figure1.py     # paper_short/figures/f_fixes.{pdf,png}
 uv run --no-project --with numpy --with matplotlib==3.11.2 python artifacts/figure2.py     # paper_short/figures/f_check.{pdf,png}
+uv run --no-project --with numpy python artifacts/table2.py                                # paper_short/tables/transfer.tex
 uv run --no-project --with numpy python artifacts/paper_numbers.py [--tex main.tex]        # every quoted number with its phrase
 ```
 
-These read only `results/*.json`. To recompute `results/` from the per-query data, extract the archive (below) into
+These read only `results/*.json`. NeuCLIR and Table 2 can be recomputed from data in this repository:
+
+```bash
+uv run --no-project --with numpy python pipeline/neuclir.py                          # results/neuclir.json
+uv run --no-project --with numpy --with pyyaml python pipeline/transfer.py           # results/transfer.json
+```
+
+To recompute the other files in `results/` from the per-query data, extract the main archive (below) into
 the repository root (or pass its location with `--root`) and run
 
 ```bash
@@ -83,6 +92,11 @@ verified against them:
 - **Runs (phase 2, GPU):** `pipeline/run.py` reproduced stored per-query scores bit for bit for one arm per model
   type: Qwen3-Reranker-0.6B F16 on DL19 (9,260 / 9,260 scores), KaLM-mini F16 on DL19-23 judged pools (65,472 /
   65,472) and RankZephyr-7B Q3_K_M at one server slot on DL19 BM25 (4,300 / 4,300 scores, all 387 window outputs).
+- **NeuCLIR and Table 2 (added for the camera-ready version, CPU):** `pipeline/neuclir.py` gives exactly the deltas,
+  intervals, verdicts, overlaps and score errors of the original analysis; Table 2 equals the one in the paper;
+  `pipeline/neuclir_sets.py` rebuilt the candidate lists, labels, BM25 scores, reranker texts and embedder token ids
+  from the raw files, all identical to the original ones. The NeuCLIR scores come from the original runner; the
+  `--dataset nf` option of `pipeline/run.py` was added afterwards and has not been run on a GPU.
 
 ## Layout
 
@@ -94,13 +108,16 @@ verified against them:
 | `pipeline/build.py` | HF checkpoint -> F16 GGUF -> plain levels; calibration text -> imatrix -> imatrix levels (`pipeline/convert/`: harrier / granite converters, harrier zero padding) |
 | `pipeline/adapter.py` | low-rank "cov" adapters: calibration sequences -> factors of the weight error (whole model or layer by layer for 7B) -> LoRA GGUF |
 | `pipeline/run.py` | one arm (GGUF + adapter, server argv) on one dataset -> per-query scores `results/raw/<key>/<config>/<set>.json` |
+| `pipeline/neuclir_sets.py`, `neuclir.py` | NeuCLIR: raw TREC files and documents -> candidate lists; scores -> `data/neuclir/perquery.json` -> `results/neuclir.json` |
+| `pipeline/transfer.py` | the label-free check on other sets (Table 2) -> `results/transfer.json` |
 | `pipeline/noise.py` | 16-bit reruns and run-to-run comparison |
 | `pipeline/cells.py`, `sources.py`, `side_sources.py`, `check.py` | per-query data -> `results/cells.json`, `side.json`, `check.json` |
-| `artifacts/` | `table1.py`, `figure1.py`, `figure2.py`, `paper_numbers.py` (read `results/` only) |
+| `artifacts/` | `table1.py`, `table2.py`, `figure1.py`, `figure2.py`, `paper_numbers.py` (read `results/` only) |
 | `side/` | the side checks that need runs: `full_corpus.py` (8.8M passages), `vllm_formats.py` (FP8 / W4A16 in vLLM), `calibration_text.py`, `lottery.py` (re-rounded files), `rag.py`, `probes.py`, `transfer.py`, `throughput.py`; `churn.py` (top-10 churn of quantizing a model vs switching models, from stored scores -> `results/churn.json`) |
 | `src/` | `llamacpp.py` (server container with the safety rules), `vllm.py`, `clients/` (pointwise, embed, listwise), `stats.py`, `rules.py`, `data.py`, `sets.py`, `lowrank.py`, `quant_calib.py`, `gateway.py`, `table.py` |
 | `docker/llama.cpp/` | the two llama.cpp images (official b9246; b9246 + PR #27715 for the Qwen3-Embedding arms) and how to build the second |
 | `data/e55/` | the per-query deltas and transfer-cell list of the label-free check (JSON export of the experiment's caches) |
+| `data/neuclir/` | per topic, configuration and candidate list: nDCG@10, top-10 overlap and score error on NeuCLIR |
 | `data/stored/` | the experiments' small summary records that `pipeline/cells.py` reads for cells without distributed per-query data (and the stored values the side checks are compared with), at their original paths; the pipeline looks here when a file is not in the extracted archive |
 | `tools/` | `with_gpu.sh` (GPU slot lock), `watchdog.sh` (kill-watchdog), `archive_to_raw.py`, `e55_cache_to_json.py` |
 
@@ -115,6 +132,8 @@ verified against them:
 | 16-bit noise arms | noise | `pipeline/noise.py rerun` / `compare` |
 | deltas, intervals, verdicts, sizes | analysis | `pipeline/cells.py` (registry `pipeline/sources.py`), `src/stats.py`, `src/rules.py` |
 | label-free check (Section 6, Figure 2) | analysis | `pipeline/check.py` |
+| Table 2 | analysis | `pipeline/transfer.py` |
+| NeuCLIR (Sec. 3, Table 2, Limitations) | lists, runs, analysis | `pipeline/neuclir_sets.py`, `pipeline/run.py --dataset nf`, `pipeline/neuclir.py` |
 | TREC-COVID, MIRACL-de, BEIR top-30 (Sec. 3); 8.8M passages, FP8 (Sec. 4); calibration text, Holm, decomposition (Sec. 5); judgment thinning (Sec. 3) | analysis of stored data | `pipeline/side_sources.py` -> `results/side.json` |
 | raw data of those side checks, RAG test, probe queries, re-rounded files, transfer cells | runs | `side/*.py` (each script's docstring names the experiment it replaces and what it needs) |
 
@@ -154,21 +173,25 @@ at eight slots with eight client threads are not (batch composition), so their e
 - In domain: the TREC Deep Learning 2019-2023 passage queries (277 human queries), on two candidate lists per query
   (the judged pools and the BM25 top-100); the importance matrices and adapters are computed from MS MARCO training
   text.
-- Out of domain: TREC-COVID and the BEIR SciFact, NFCorpus and ArguAna corpora; BEIR top-30 reranking pools; MIRACL
-  (German); the full 8.8M-passage MS MARCO corpus. Sources and construction: `configs/datasets.yaml`.
+- Out of domain: TREC-COVID; NeuCLIR 2022-24 (Persian news in English machine translation, 173 topics); the BEIR
+  SciFact, NFCorpus and ArguAna corpora; BEIR top-30 reranking pools; MIRACL (German); the full 8.8M-passage MS MARCO corpus. Sources and construction: `configs/datasets.yaml`.
 
-## Per-query results (separate archive)
+## Per-query results (separate archives)
 
 The per-query score files (`experiments/*/results/raw*/`, E17's top-1000 lists, the per-question RAG outputs of
 E28/E37) and the small data files and caches the per-query analyses read (DL/TREC-COVID/MIRACL-de pools and sets,
-E55's cell caches) are in one archive, kept out of this repository for size:
+E55's cell caches) are in the main archive, the NeuCLIR scores in a second one, both kept out of this repository for
+size:
 
 - file: `p26-anon-short-raw.tar.zst` (947,021,960 bytes, about 0.95 GB, 7,999 files, 4.19 GB unpacked)
 - sha256: `ad78972d4b6c08063a63a8888028b24d25d3a881417c200a8a85cb5f0d362ed5`
-- download: link to be added
+- file: `p26-neuclir-raw.tar.zst` (24,588,233 bytes, 66 files): candidate lists and labels, and the per-candidate scores of
+  every NeuCLIR run (embedders: cosine similarities)
+- sha256: `41bca7bad90b758b0ce50a50eb464d8e6c35c7897501ca014cf5c0105f0af8b5`
+- download: the [releases](https://github.com/wendli01/p2026-retrieval-quant/releases) of this repository
 
-Its paths are relative to the repository root (`experiments/<ID>_<name>/...`, the layout the experiments wrote) and
-anonymized the same way. The archive is unchanged by the consolidation: `pipeline/sources.py` maps every cell to its
+Their paths are relative to the repository root (`experiments/<ID>_<name>/...`, the layout the experiments wrote). The
+main archive is unchanged by the consolidation: `pipeline/sources.py` maps every cell to its
 files in that layout. New runs of `pipeline/run.py` write `results/raw/<key>/<config>/<set>.json`;
 `tools/archive_to_raw.py` gives the archive's score files the same layout (hard links or copies plus a map), for
 comparing reruns file by file. The two E55 caches the pipeline needs are shipped in this repository as JSON

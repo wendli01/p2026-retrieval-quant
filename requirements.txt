@@ -15,3 +15,6 @@ protobuf==6.33.5
 safetensors==0.7.0
 gguf==0.19.0
 ftfy==6.3.1
+# BM25 over the NeuCLIR documents (pipeline/neuclir_sets.py bm25)
+bm25s==0.2.13
+PyStemmer==2.2.0.3
