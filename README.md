@@ -15,8 +15,10 @@ If you use code or any results in this repository, please cite:
 @inproceedings{wendlinger2027quantize,
   title     = {Quantize, Repair, Check: How Far {LLM} Embedders and Rerankers Can Go Below 16 Bits},
   author    = {Wendlinger, Lorenz and Messikh, Wissal and Dinzinger, Michael and Wahl, Florian},
-  booktitle = {Proceedings of the 20th ACM International Conference on Web Search and Data Mining (WSDM '27)},
-  year      = {2027}
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)},
+  publisher = {ACM},
+  year      = {2027},
+  doi       = {10.1145/3862322.3877509}
 }
 ```
 
