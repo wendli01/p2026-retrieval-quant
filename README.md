@@ -164,6 +164,27 @@ image, the same set files and the same set order (the first query after a server
 llama.cpp is bit-reproducible run to run at one request at a time; RankZephyr at four slots and the logit rerankers
 at eight slots with eight client threads are not (batch composition), so their exact checks use `--np 1`.
 
+### Hardware and run times
+
+All GPU runs used one workstation: NVIDIA GeForce RTX 5090 (32 GB), Intel Core Ultra 7 265K, 62 GB RAM. Other jobs shared
+the GPU, so the times below are the ranges our scripts recorded, not throughput measurements. They cover the levels from
+16 bits to Q2_K, with and without repairs.
+
+| step | time |
+|---|---|
+| tables, figures and number check from `results/` | seconds, CPU |
+| importance matrix, per model | 1-140 minutes (CPU, 8 threads; the Qwen3 rerankers on the GPU) |
+| low-rank adapter, per model and level | 1-32 GPU minutes |
+| one configuration on both DL lists: embedders below 1B parameters | 2-30 minutes |
+| ... GME-Qwen2-VL-2B, Qwen3-Embedding-4B | 10-46 minutes |
+| ... e5-mistral-7b, Qwen3-Embedding-8B | 16-52 minutes |
+| ... lb-reranker-0.5B, mxbai-rerank-base-v2, Qwen3-Reranker-0.6B | 11-87 minutes |
+| ... mxbai-rerank-large-v2, Qwen3-Reranker-4B | 24-121 minutes |
+| ... RankZephyr-7B (BM25 lists only) | 15-43 minutes |
+| one embedder configuration on SciFact, NFCorpus and ArguAna | 1-23 minutes |
+| one embedder configuration on both NeuCLIR lists | 8-19 minutes |
+| embedding all 8.8M MS MARCO passages with llama.cpp, per model file | about 13 hours to 4 days (computed from the 25-194 passages/s we saw) |
+
 ## Models and datasets
 
 - Models: the 16 rerankers and embedders of Table 1, from their public Hugging Face checkpoints (repo and revision in
@@ -176,6 +197,34 @@ at eight slots with eight client threads are not (batch composition), so their e
 - Out of domain: TREC-COVID; NeuCLIR 2022-24 (Persian news in English machine translation, 173 topics); the BEIR
   SciFact, NFCorpus and ArguAna corpora; BEIR top-30 reranking pools; MIRACL (German); the full 8.8M-passage MS MARCO corpus. Sources and construction: `configs/datasets.yaml`.
 
+### Licenses and terms of use
+
+The MIT license of this repository covers our code and results, not the models and datasets, which keep their own terms.
+Models, as stated on their Hugging Face model cards (checked 2026-12-23):
+
+| license | models |
+|---|---|
+| Apache 2.0 | Qwen3-Reranker 0.6B/4B, Qwen3-Embedding 0.6B/4B/8B, lb-reranker-0.5B, mxbai-rerank base/large v2, GME-Qwen2-VL-2B, granite-embedding 311m/97m, bge-reranker-v2-gemma, Mistral-Small-3.2-24B (RAG test) |
+| MIT | RankZephyr-7B, e5-mistral-7b-instruct, KaLM-mini, harrier-oss-v1 270m/0.6b, bge-reranker base/large |
+| CC BY-NC 4.0 (non-commercial) | jina-embeddings-v5-text nano/small, jina-reranker-v3 |
+| Gemma terms of use (gated download) | EmbeddingGemma-300m |
+
+Datasets:
+
+| dataset | license or terms |
+|---|---|
+| MS MARCO passages and queries (also the TREC Deep Learning corpus and the calibration text) | [Microsoft's terms](https://microsoft.github.io/msmarco/): non-commercial research purposes only |
+| TREC Deep Learning and NeuCLIR topics and judgments | published by NIST on [trec.nist.gov](https://trec.nist.gov/data.html); we found no license statement on the data pages |
+| NeuCLIR documents (`neuclir/neuclir1`) | ODC-BY |
+| BEIR versions of SciFact, NFCorpus, ArguAna, FiQA, SciDocs, TREC-COVID | CC BY-SA 4.0 on the `BeIR/*` dataset cards; BEIR leaves the terms of the original collections to the user, e.g. SciFact: claims CC BY 4.0, abstracts ODC-BY 1.0; NFCorpus: free for academic use |
+| CORD-19 (the documents of TREC-COVID) | a separate license per paper (`license` field of the CORD-19 metadata) |
+| MIRACL (German) | Apache 2.0; the passages are from Wikipedia |
+
+The main per-query archive contains the text of 3,103 MIRACL passages (`experiments/E11_german/data/sets/mir.json`) and no
+other document text. The archive of release v1.0 also held TREC-COVID titles and abstracts; v1.1 leaves those two files
+out (the lists and labels are in `experiments/E22_trec_covid/data/pools.json`, the text is in BEIR's `trec-covid.zip`) and
+is otherwise the same.
+
 ## Per-query results (separate archives)
 
 The per-query score files (`experiments/*/results/raw*/`, E17's top-1000 lists, the per-question RAG outputs of
@@ -183,8 +232,8 @@ E28/E37) and the small data files and caches the per-query analyses read (DL/TRE
 E55's cell caches) are in the main archive, the NeuCLIR scores in a second one, both kept out of this repository for
 size:
 
-- file: `p26-anon-short-raw.tar.zst` (947,021,960 bytes, about 0.95 GB, 7,999 files, 4.19 GB unpacked)
-- sha256: `ad78972d4b6c08063a63a8888028b24d25d3a881417c200a8a85cb5f0d362ed5`
+- file: `p26-anon-short-raw-v1.1.tar.zst` (972,585,869 bytes, about 0.97 GB, 7,997 files, 4.17 GB unpacked)
+- sha256: `bd91f7ee01064ec802786189dcf38322a07ea955e1b2e47dd4536d62419419b0`
 - file: `p26-neuclir-raw.tar.zst` (24,588,233 bytes, 66 files): candidate lists and labels, and the per-candidate scores of
   every NeuCLIR run (embedders: cosine similarities)
 - sha256: `41bca7bad90b758b0ce50a50eb464d8e6c35c7897501ca014cf5c0105f0af8b5`
@@ -200,10 +249,12 @@ are not in the archive; without them the two BEIR top-30 entries of `side.json` 
 (`pipeline/cells.py --extra-root` points at a checkout that has them).
 
 Not included: model files (GGUF, safetensors), embedding vectors (`*.npz`, `*.npy`; 29 cells and 32 Figure 2 points
-therefore use the experiments' stored records), passage texts (rebuilt by `pipeline/sets.py` from MS MARCO and the
-TREC files), server logs and GPU monitor traces. The hosted LLM of the RAG test is reached through an
-OpenAI-compatible endpoint configured by the user (`LLM_BASE_URL`, `LLM_API_KEY`; `src/gateway.py`).
+therefore use the experiments' stored records), MS MARCO, NeuCLIR, TREC-COVID and BEIR texts
+(`pipeline/sets.py` and `pipeline/neuclir_sets.py` fetch or read the original files), server logs and GPU monitor traces.
+The hosted LLM of the RAG test is reached through an OpenAI-compatible endpoint configured by the user (`LLM_BASE_URL`,
+`LLM_API_KEY`; `src/gateway.py`).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT for the code and results, see [LICENSE](LICENSE). Models and datasets: see
+[Licenses and terms of use](#licenses-and-terms-of-use).

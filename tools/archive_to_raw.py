@@ -9,7 +9,7 @@ RankZephyr's file families (<set>100_<arm>.json) are written to the same per-set
 files would land on one new path (e.g. an experiment's own F16 rerun next to the original F16), the later one gets the
 config suffix "@<experiment>". A map {new path: archive path} is written to results/raw/archive_map.json.
 
-The archive itself (p26-anon-short-raw.tar.zst) is unchanged and pipeline/cells.py keeps reading it through the
+The archive itself (p26-anon-short-raw-v1.1.tar.zst) is unchanged and pipeline/cells.py keeps reading it through the
 registry; this view is for rerunning arms with pipeline/run.py and comparing them file by file.
 
 usage: python tools/archive_to_raw.py --root DIR_WITH_ARCHIVE [--out results/raw] [--copy] [--dry-run]
